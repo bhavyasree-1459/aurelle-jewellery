@@ -692,35 +692,23 @@ nav.sm .menu span,nav.menu-open .menu span{background:var(--burg)}
   background:var(--gold-soft);
 }
 
-/* intentional transition strip: hero → film → collections */
+/* full-width jewellery demo video immediately after hero */
 .film-sec{
   position:relative;
-  padding:clamp(3.2rem,6.5vw,5.5rem) var(--pad);
-  background:linear-gradient(180deg,#160A0F 0%,#1F0E16 55%,#1A0C12 100%);
-  border-top:1px solid rgba(201,177,130,.22);
-  border-bottom:1px solid rgba(201,177,130,.26);
+  padding:0;
+  background:#140A0E;
+  border-top:1px solid rgba(201,177,130,.28);
+  border-bottom:1px solid rgba(201,177,130,.28);
   transition:background-color .45s var(--ease),border-color .4s var(--ease);
 }
 .film-frame{
   position:relative;
-  max-width:1360px;
-  margin:0 auto;
-  aspect-ratio:16/9;
-  min-height:360px;
-  max-height:78vh;
   width:100%;
+  aspect-ratio:16/9;
+  max-height:80vh;
+  margin:0 auto;
   overflow:hidden;
   background:#12090D;
-  border:1px solid rgba(201,177,130,.48);
-  box-shadow:0 40px 90px -36px rgba(0,0,0,.65);
-}
-.film-frame::before{
-  content:"";
-  position:absolute;
-  inset:12px;
-  border:1px solid rgba(201,177,130,.24);
-  z-index:3;
-  pointer-events:none;
 }
 .film-video,
 .film-fallback{
@@ -740,99 +728,106 @@ nav.sm .menu span,nav.menu-open .menu span{background:var(--burg)}
   z-index:2;
   pointer-events:none;
   background:
-    linear-gradient(180deg,rgba(20,8,13,.45) 0%,rgba(20,8,13,.08) 38%,rgba(20,8,13,.76) 100%),
-    linear-gradient(90deg,rgba(24,10,16,.66) 0%,rgba(24,10,16,.22) 48%,transparent 100%);
+    linear-gradient(180deg,rgba(20,8,13,.38) 0%,rgba(20,8,13,.06) 38%,rgba(20,8,13,.76) 100%),
+    linear-gradient(90deg,rgba(24,10,16,.62) 0%,rgba(24,10,16,.18) 50%,transparent 100%);
 }
 .film-overlay{
   position:absolute;
   inset:0;
   z-index:4;
+  max-width:1440px;
+  margin:0 auto;
   display:flex;
   align-items:flex-end;
   justify-content:space-between;
   gap:1.5rem 2.5rem;
-  padding:clamp(1.75rem,4.5vw,3.6rem);
+  padding:clamp(1.5rem,4.5vw,3.6rem) var(--pad);
   pointer-events:none;
 }
 .film-copy{max-width:34rem;color:var(--ivory)}
-.film-title{
-  font-family:var(--sans);
-  font-size:.72rem;
-  font-weight:400;
-  letter-spacing:.36em;
-  text-transform:uppercase;
-  color:var(--gold-soft);
-  margin-bottom:.85rem;
-  display:inline-flex;
-  align-items:center;
-  gap:.85rem;
+.film-rule{
+  display:block;
+  width:46px;
+  height:1px;
+  background:var(--gold);
+  margin-bottom:1rem;
 }
-.film-title::before{content:"";width:24px;height:1px;background:var(--gold-soft);flex-shrink:0}
-.film-sub{
+.film-caption{
   font-family:var(--serif);
-  font-size:clamp(1.65rem,3vw,2.65rem);
+  font-size:clamp(1.65rem,3.2vw,2.75rem);
   font-weight:300;
-  line-height:1.15;
+  line-height:1.12;
   color:var(--ivory);
-  text-shadow:0 8px 28px rgba(0,0,0,.38);
-  max-width:24ch;
+  text-shadow:0 8px 28px rgba(0,0,0,.42);
 }
-.film-btn{
+.film-controls{
   pointer-events:auto;
   display:inline-flex;
   align-items:center;
-  gap:.75rem;
-  padding:.72rem 1.35rem;
-  border-radius:99px;
-  border:1px solid rgba(201,177,130,.58);
-  background:rgba(24,10,16,.58);
+  gap:.65rem;
+  flex-shrink:0;
+}
+.film-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.55rem;
+  min-width:40px;
+  height:40px;
+  padding:0 1.05rem;
+  border-radius:2px;
+  border:1px solid rgba(184,154,98,.72);
+  background:rgba(24,10,16,.56);
   backdrop-filter:blur(10px);
   -webkit-backdrop-filter:blur(10px);
-  color:var(--ivory);
-  font-size:.66rem;
-  letter-spacing:.26em;
+  color:var(--gold-soft);
+  font-size:.64rem;
+  letter-spacing:.24em;
   text-transform:uppercase;
   cursor:pointer;
-  flex-shrink:0;
   transition:background .35s var(--ease),border-color .35s var(--ease),color .35s var(--ease),transform .35s var(--ease);
 }
+.film-btn.icon-only{padding:0;width:40px}
 .film-btn:hover{
-  background:rgba(201,177,130,.22);
-  border-color:var(--gold-soft);
+  background:rgba(184,154,98,.24);
+  border-color:var(--gold);
+  color:var(--ivory);
   transform:translateY(-1px);
 }
-.film-btn svg{width:13px;height:13px;fill:currentColor;flex-shrink:0}
+.film-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.4;flex-shrink:0}
+.film-btn .ico-fill{fill:currentColor;stroke:none}
 .film-btn .ico-play{display:none}
 .film-btn.is-paused .ico-pause{display:none}
 .film-btn.is-paused .ico-play{display:block}
+.film-btn .ico-unmuted{display:none}
+.film-btn.is-unmuted .ico-muted{display:none}
+.film-btn.is-unmuted .ico-unmuted{display:block}
 
 /* Light Mode Video Section */
 html[data-theme="light"] .film-sec{
-  background:linear-gradient(180deg,#F5F0E6 0%,#EFE7D8 100%);
-  border-top-color:rgba(184,154,98,.32);
-  border-bottom-color:rgba(184,154,98,.32);
+  background:#EFE7D8;
+  border-top-color:rgba(184,154,98,.38);
+  border-bottom-color:rgba(184,154,98,.38);
 }
-html[data-theme="light"] .film-frame{
-  background:#E8DDC8;
-  border-color:rgba(127,99,50,.48);
-  box-shadow:0 32px 72px -34px rgba(66,28,43,.26);
-}
-html[data-theme="light"] .film-frame::before{border-color:rgba(248,245,239,.48)}
+html[data-theme="light"] .film-frame{background:#E8DDC8}
 html[data-theme="light"] .film-btn{
   background:rgba(248,245,239,.86);
-  border-color:rgba(127,99,50,.5);
-  color:var(--burg);
+  border-color:rgba(127,99,50,.65);
+  color:var(--gold-ink);
 }
 html[data-theme="light"] .film-btn:hover{
   background:var(--ivory);
   border-color:var(--burg);
+  color:var(--burg);
 }
 
 @media(max-width:720px){
-  .film-frame{aspect-ratio:4/3;min-height:300px}
-  .film-frame::before{inset:8px}
-  .film-overlay{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:1.1rem;padding:1.45rem}
-  .film-sub{font-size:clamp(1.35rem,5.4vw,1.85rem)}
+  .film-frame{aspect-ratio:16/9;max-height:none}
+  .film-overlay{align-items:flex-end;gap:.85rem;padding:1.1rem var(--pad)}
+  .film-rule{width:32px;margin-bottom:.55rem}
+  .film-caption{font-size:clamp(1.15rem,4.6vw,1.55rem)}
+  .film-btn{height:34px;min-width:34px;padding:0 .75rem;font-size:.56rem;letter-spacing:.18em}
+  .film-btn.icon-only{width:34px}
 }
 
 .chapter-strip{
@@ -1040,6 +1035,41 @@ html[data-theme="light"] .film-btn:hover{
   background:var(--ivory-deep);
   border-top:1px solid rgba(184,154,98,.2);
 }
+/* Elvara-inspired category filter tabs for Signature Pieces */
+.sig-tabs{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:.6rem 2rem;
+  margin-bottom:2.8rem;
+  border-bottom:1px solid rgba(184,154,98,.25);
+  padding-bottom:.25rem;
+}
+.sig-tab{
+  background:none;
+  border:0;
+  padding:.65rem .2rem .85rem;
+  font-size:.68rem;
+  font-weight:400;
+  letter-spacing:.26em;
+  text-transform:uppercase;
+  color:var(--char-soft);
+  position:relative;
+  cursor:pointer;
+  transition:color .35s var(--ease);
+}
+.sig-tab::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:-1px;
+  height:1.5px;
+  background:var(--gold);
+  transform:scaleX(0);
+  transition:transform .4s var(--ease);
+}
+.sig-tab:hover,.sig-tab.active{color:var(--burg)}
+.sig-tab.active::after{transform:scaleX(1)}
+.prod.is-hidden{display:none}
 .sig h2{color:var(--burg);max-width:14ch}
 .prod{
   display:flex;
@@ -1458,6 +1488,9 @@ footer li a:hover,footer li button:hover{color:var(--gold-soft);transform:transl
   .rv,.rv-img,.hero .a,.hero-visual,.hero-frame-mark,.hero-img img,.hero-float,.hero-scroll-cam{opacity:1!important;transform:none!important;clip-path:none!important}
   .hero::after{transform:scaleY(1)!important}
   .gold-motes,.hero-light,.tilt-glare{display:none!important}
+  .film-video{display:none!important}
+  .film-fallback{opacity:1!important}
+  .film-controls{display:none!important}
 }
 
 /* =========================================================
@@ -1622,6 +1655,9 @@ html[data-theme="light"] .modal{box-shadow:0 34px 80px -28px rgba(66,28,43,.28)}
   .rv,.rv-img,.hero .a,.hero-visual,.hero-frame-mark,.hero-img img,.hero-float,.hero-scroll-cam{opacity:1!important;transform:none!important;clip-path:none!important}
   .hero::after{transform:scaleY(1)!important}
   .gold-motes,.hero-light,.tilt-glare{display:none!important}
+  .film-video{display:none!important}
+  .film-fallback{opacity:1!important}
+  .film-controls{display:none!important}
 }
 </style>
 </head>
@@ -1740,22 +1776,26 @@ html[data-theme="light"] .modal{box-shadow:0 34px 80px -28px rgba(66,28,43,.28)}
   </div>
 
   <section class="film-sec" id="film" aria-labelledby="film-heading">
-    <div class="film-frame rv-img" id="filmFrame">
-      <video class="film-video" id="filmVideo" autoplay muted loop playsinline preload="metadata" poster="https://assets.mixkit.co/videos/20877/20877-thumb-720-0.jpg">
-        <source src="https://assets.mixkit.co/videos/20877/20877-720.mp4" type="video/mp4">
-      </video>
-      <img class="film-fallback" src="https://assets.mixkit.co/videos/20877/20877-thumb-720-0.jpg" alt="Macro close-up of a brilliant-cut diamond sparkling in warm champagne-gold light" loading="lazy">
+    <div class="film-frame" id="filmFrame">
+      <video class="film-video" id="filmVideo" src="assets/aurelle-demo.mp4" poster="assets/aurelle-demo-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <img class="film-fallback" src="assets/aurelle-demo-poster.jpg" alt="Macro close-up of a brilliant-cut diamond sparkling in warm champagne-gold light" loading="lazy">
       <div class="film-scrim" aria-hidden="true"></div>
       <div class="film-overlay">
-        <div class="film-copy">
-          <h2 id="film-heading" class="film-title">THE ART OF FOREVER</h2>
-          <p class="film-sub">Every detail tells a story. Every jewel holds a moment.</p>
+        <div class="film-copy rv" id="filmCopy">
+          <span class="film-rule" aria-hidden="true"></span>
+          <h2 id="film-heading" class="film-caption">The Art of Timeless Jewellery</h2>
         </div>
-        <button type="button" class="film-btn" id="filmToggle" aria-label="Pause campaign film" aria-pressed="false">
-          <svg class="ico-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11"/><rect x="9.5" y="2.5" width="3" height="11"/></svg>
-          <svg class="ico-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5L13.5 8L4 13.5Z"/></svg>
-          <span id="filmBtnLabel">Pause Film</span>
-        </button>
+        <div class="film-controls">
+          <button type="button" class="film-btn icon-only" id="filmMute" aria-label="Unmute campaign video" aria-pressed="false" title="Mute / Unmute">
+            <svg class="ico-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
+            <svg class="ico-unmuted" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          </button>
+          <button type="button" class="film-btn" id="filmToggle" aria-label="Pause campaign film" aria-pressed="false">
+            <svg class="ico-pause ico-fill" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11"/><rect x="9.5" y="2.5" width="3" height="11"/></svg>
+            <svg class="ico-play ico-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5L13.5 8L4 13.5Z"/></svg>
+            <span id="filmBtnLabel">Pause</span>
+          </button>
+        </div>
       </div>
     </div>
   </section>
@@ -1846,6 +1886,13 @@ html[data-theme="light"] .modal{box-shadow:0 34px 80px -28px rgba(66,28,43,.28)}
           <h2 id="signature-title">An Expression of Excellence.</h2>
         </div>
         <p class="head-note">Select any piece to inspect details or add it to your private viewing selection.</p>
+      </div>
+      <div class="sig-tabs" role="tablist" aria-label="Filter signature pieces">
+        <button type="button" class="sig-tab active" role="tab" aria-selected="true" data-filter="all">All Pieces</button>
+        <button type="button" class="sig-tab" role="tab" aria-selected="false" data-filter="celeste">Rings</button>
+        <button type="button" class="sig-tab" role="tab" aria-selected="false" data-filter="aurelia">Necklaces</button>
+        <button type="button" class="sig-tab" role="tab" aria-selected="false" data-filter="etoile">Earrings</button>
+        <button type="button" class="sig-tab" role="tab" aria-selected="false" data-filter="serene">Bracelets</button>
       </div>
       <div class="grid4">
         <article class="prod rv" data-id="celeste" data-cat="18K Gold · Solitaire" data-title="Celeste Diamond Ring" data-desc="A brilliant-cut solitaire in polished gold." data-detail="Hand-set to invite maximum light through its four-prong gallery, the Celeste Diamond Ring balances classical poise with modern architectural precision." data-img="https://images.unsplash.com/photo-1787520320974-96faac877506?auto=format&fit=crop&w=1100&q=85">
@@ -2271,48 +2318,100 @@ html[data-theme="light"] .modal{box-shadow:0 34px 80px -28px rgba(66,28,43,.28)}
   });
   updateScroll();
 
-  // Campaign video section controls, reduced-motion / Save-Data & fallback
+  // Jewellery demo video: viewport-aware IntersectionObserver + Play/Pause + Mute/Unmute + poster fallback
   var filmVideo = document.getElementById('filmVideo');
   var filmFrame = document.getElementById('filmFrame');
   var filmToggle = document.getElementById('filmToggle');
+  var filmMute = document.getElementById('filmMute');
   var filmBtnLabel = document.getElementById('filmBtnLabel');
   if(filmVideo && filmToggle){
     var saveData = navigator.connection && navigator.connection.saveData;
+    var userPaused = !!(reduce || saveData);
+    var inView = false;
+
     function syncFilmBtn(paused){
       filmToggle.classList.toggle('is-paused', paused);
       filmToggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
       filmToggle.setAttribute('aria-label', paused ? 'Play campaign film' : 'Pause campaign film');
-      if(filmBtnLabel) filmBtnLabel.textContent = paused ? 'Play Film' : 'Pause Film';
+      if(filmBtnLabel) filmBtnLabel.textContent = paused ? 'Play' : 'Pause';
     }
+    function syncMuteBtn(){
+      if(!filmMute) return;
+      var unmuted = !filmVideo.muted;
+      filmMute.classList.toggle('is-unmuted', unmuted);
+      filmMute.setAttribute('aria-pressed', unmuted ? 'true' : 'false');
+      filmMute.setAttribute('aria-label', unmuted ? 'Mute campaign video' : 'Unmute campaign video');
+    }
+
+    filmVideo.muted = true;
+    syncMuteBtn();
+
     if(reduce || saveData){
       filmVideo.removeAttribute('autoplay');
       filmVideo.pause();
       syncFilmBtn(true);
-    } else {
-      var pPromise = filmVideo.play();
-      if(pPromise && typeof pPromise.catch === 'function'){
-        pPromise.catch(function(){ syncFilmBtn(true); });
-      }
     }
+
     filmVideo.addEventListener('play', function(){ syncFilmBtn(false); });
     filmVideo.addEventListener('pause', function(){ syncFilmBtn(true); });
-    var filmSrc = filmVideo.querySelector('source');
+
     function showFilmFallback(){
       if(filmFrame) filmFrame.classList.add('is-fallback');
       filmToggle.style.display = 'none';
+      if(filmMute) filmMute.style.display = 'none';
     }
     filmVideo.addEventListener('error', showFilmFallback);
-    if(filmSrc) filmSrc.addEventListener('error', showFilmFallback);
+
+    if('IntersectionObserver' in window && !reduce){
+      var filmIo = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          inView = entry.isIntersecting;
+          if(inView && !userPaused){
+            var pr = filmVideo.play();
+            if(pr && typeof pr.catch === 'function') pr.catch(function(){ syncFilmBtn(true); });
+          } else if(!inView && !filmVideo.paused){
+            filmVideo.pause();
+          }
+        });
+      }, { threshold: 0.2 });
+      filmIo.observe(filmVideo);
+    }
 
     filmToggle.addEventListener('click', function(){
       if(filmVideo.paused){
+        userPaused = false;
         var pr = filmVideo.play();
         if(pr && typeof pr.catch === 'function') pr.catch(function(){});
       } else {
+        userPaused = true;
         filmVideo.pause();
       }
     });
+
+    if(filmMute){
+      filmMute.addEventListener('click', function(){
+        filmVideo.muted = !filmVideo.muted;
+        syncMuteBtn();
+      });
+    }
   }
+
+  // Signature Pieces filter tabs
+  var sigTabs = document.querySelectorAll('.sig-tab');
+  var prodCards = document.querySelectorAll('.prod');
+  sigTabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      var filter = tab.dataset.filter;
+      sigTabs.forEach(function(t){
+        var on = t === tab;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      prodCards.forEach(function(card){
+        card.classList.toggle('is-hidden', filter !== 'all' && card.dataset.id !== filter);
+      });
+    });
+  });
 
   // Graceful image fallback
   document.querySelectorAll('img').forEach(function(img){
