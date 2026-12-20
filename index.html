@@ -1035,23 +1035,89 @@ html[data-theme="light"] .film-btn:hover{
   background:var(--ivory-deep);
   border-top:1px solid rgba(184,154,98,.2);
 }
-/* Elvara-inspired category filter tabs for Signature Pieces */
+/* Elvara-inspired category filter tabs & e-commerce controls for Signature Pieces */
+.shop-toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem 1.5rem;
+  flex-wrap:wrap;
+  margin-bottom:1.6rem;
+}
+.shop-search{
+  position:relative;
+  flex:1 1 280px;
+  max-width:420px;
+  display:flex;
+  align-items:center;
+  border-bottom:1px solid rgba(184,154,98,.48);
+  padding-bottom:.2rem;
+  transition:border-color .35s var(--ease);
+}
+.shop-search:focus-within{border-color:var(--burg)}
+.shop-search svg{width:16px;height:16px;stroke:var(--gold-ink);fill:none;stroke-width:1.4;flex-shrink:0;margin-right:.65rem}
+.shop-search input{
+  width:100%;
+  border:0;
+  background:transparent;
+  font-family:var(--sans);
+  font-size:.9rem;
+  color:var(--char);
+  padding:.5rem 0;
+}
+.shop-search input::placeholder{color:var(--char-soft);opacity:.72}
+.shop-search input:focus{outline:none}
+.shop-clear{
+  background:none;
+  border:0;
+  cursor:pointer;
+  font-size:.62rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--gold-ink);
+  padding:.3rem .4rem;
+}
+.shop-clear:hover{color:var(--burg)}
+.shop-controls-right{
+  display:flex;
+  align-items:center;
+  gap:1rem 1.4rem;
+  flex-wrap:wrap;
+}
+.shop-meta-note{
+  font-size:.64rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--gold-ink);
+}
+.shop-sort{
+  border:1px solid rgba(184,154,98,.45);
+  background:var(--ivory);
+  color:var(--char);
+  font-family:var(--sans);
+  font-size:.7rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  padding:.58rem .9rem;
+  cursor:pointer;
+}
+.shop-sort:focus{outline:1px solid var(--gold);outline-offset:2px}
 .sig-tabs{
   display:flex;
-  justify-content:center;
+  justify-content:flex-start;
   flex-wrap:wrap;
-  gap:.6rem 2rem;
-  margin-bottom:2.8rem;
+  gap:.4rem 1.75rem;
+  margin-bottom:2.6rem;
   border-bottom:1px solid rgba(184,154,98,.25);
   padding-bottom:.25rem;
 }
 .sig-tab{
   background:none;
   border:0;
-  padding:.65rem .2rem .85rem;
-  font-size:.68rem;
+  padding:.65rem .15rem .85rem;
+  font-size:.67rem;
   font-weight:400;
-  letter-spacing:.26em;
+  letter-spacing:.24em;
   text-transform:uppercase;
   color:var(--char-soft);
   position:relative;
@@ -1070,6 +1136,165 @@ html[data-theme="light"] .film-btn:hover{
 .sig-tab:hover,.sig-tab.active{color:var(--burg)}
 .sig-tab.active::after{transform:scaleX(1)}
 .prod.is-hidden{display:none}
+.prod-badge{
+  position:absolute;
+  top:12px;left:12px;
+  z-index:4;
+  background:rgba(36,32,30,.86);
+  color:var(--ivory);
+  border:1px solid rgba(201,177,130,.45);
+  padding:.28rem .6rem;
+  font-size:.56rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  pointer-events:none;
+}
+.wish-btn{
+  position:absolute;
+  top:10px;right:10px;
+  z-index:4;
+  width:34px;height:34px;
+  border-radius:50%;
+  border:1px solid rgba(184,154,98,.48);
+  background:rgba(248,245,239,.9);
+  color:var(--burg);
+  display:grid;place-items:center;
+  cursor:pointer;
+  transition:background .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease);
+}
+.wish-btn:hover{transform:scale(1.06);border-color:var(--burg);background:var(--ivory)}
+.wish-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.5;transition:fill .3s var(--ease)}
+.wish-btn.is-wished svg{fill:var(--burg)}
+.prod-price{
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:.55rem;
+  margin-top:.65rem;
+  font-variant-numeric:tabular-nums;
+}
+.price-now{
+  font-family:var(--serif);
+  font-size:1.25rem;
+  font-weight:500;
+  color:var(--burg);
+}
+.price-was{
+  font-size:.82rem;
+  color:var(--char-soft);
+  text-decoration:line-through;
+  opacity:.75;
+}
+.price-off{
+  font-size:.6rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--gold-ink);
+  border:1px solid rgba(184,154,98,.45);
+  padding:.12rem .4rem;
+}
+.prod-actions{
+  margin-top:1rem;
+  padding-top:.85rem;
+  border-top:1px solid rgba(184,154,98,.26);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:.6rem;
+}
+.btn-qv,.btn-add{
+  padding:.62rem .5rem;
+  font-size:.61rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease);
+}
+.btn-qv{
+  background:transparent;
+  border:1px solid rgba(184,154,98,.45);
+  color:var(--burg);
+}
+.btn-qv:hover{border-color:var(--burg);background:rgba(232,221,200,.4)}
+.btn-add{
+  background:var(--burg);
+  border:1px solid var(--burg);
+  color:var(--ivory);
+}
+.btn-add:hover{background:var(--gold-ink);border-color:var(--gold-ink)}
+.shop-empty{
+  text-align:center;
+  padding:3.5rem 1.5rem;
+  border:1px solid rgba(184,154,98,.28);
+  background:rgba(248,245,239,.65);
+  margin-top:1rem;
+}
+.shop-empty h3{font-size:1.7rem;color:var(--burg);margin-bottom:.6rem}
+.shop-empty p{margin:0 auto 1.4rem;color:var(--char-soft);font-size:.92rem}
+.store-assurance{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:1.5rem;
+  margin-top:3.8rem;
+  padding-top:2.4rem;
+  border-top:1px solid rgba(184,154,98,.3);
+}
+.assurance-item h4{
+  font-family:var(--serif);
+  font-size:1.25rem;
+  color:var(--burg);
+  margin-bottom:.35rem;
+}
+.assurance-item p{
+  font-size:.86rem;
+  color:var(--char-soft);
+  line-height:1.65;
+  max-width:26rem;
+}
+.modal-material{
+  font-size:.76rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--gold-ink);
+  margin-bottom:1.1rem;
+  padding:.6rem 0;
+  border-top:1px solid rgba(184,154,98,.25);
+  border-bottom:1px solid rgba(184,154,98,.25);
+}
+.bag-qty{
+  display:inline-flex;
+  align-items:center;
+  border:1px solid rgba(184,154,98,.45);
+  margin-right:.6rem;
+}
+.bag-qty button{
+  width:26px;height:26px;
+  background:none;border:0;cursor:pointer;
+  color:var(--burg);font-size:.95rem;
+}
+.bag-qty button:hover{background:rgba(232,221,200,.5)}
+.bag-qty span{min-width:24px;text-align:center;font-size:.8rem;font-variant-numeric:tabular-nums}
+.bag-summary{
+  margin-top:1rem;
+  padding-top:1rem;
+  border-top:1px solid rgba(184,154,98,.35);
+  font-variant-numeric:tabular-nums;
+}
+.bag-row{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:.88rem;color:var(--char-soft);margin-bottom:.45rem;
+}
+.bag-row.total{
+  margin-top:.65rem;padding-top:.65rem;
+  border-top:1px solid rgba(184,154,98,.24);
+  font-family:var(--serif);font-size:1.35rem;color:var(--burg);
+}
+.bag-actions{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;align-items:center;margin-top:1.25rem}
+.bag-empty{color:var(--char-soft);font-size:.94rem;padding:1.2rem 0}
+@media(max-width:760px){
+  .store-assurance{grid-template-columns:1fr;gap:1.5rem}
+  .shop-toolbar{flex-direction:column;align-items:stretch}
+  .shop-search{max-width:none}
+}
 .sig h2{color:var(--burg);max-width:14ch}
 .prod{
   display:flex;
@@ -1684,7 +1909,7 @@ html[data-theme="light"] .modal{box-shadow:0 34px 80px -28px rgba(66,28,43,.28)}
         <path d="M20.2 14.4A8.2 8.2 0 0 1 9.6 3.8a8.4 8.4 0 1 0 10.6 10.6z"/>
       </svg>
     </button>
-    <button class="bag-btn" id="bagBtn" type="button" aria-label="Open private viewing selection">
+    <button class="bag-btn" id="bagBtn" type="button" aria-label="Open shopping bag">
       <svg class="bag" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M5 8h14l-1 12H6L5 8z"/>
         <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
@@ -1882,66 +2107,204 @@ html[data-theme="light"] .modal{box-shadow:0 34px 80px -28px rgba(66,28,43,.28)}
     <div class="wrap">
       <div class="head rv">
         <div>
-          <span class="eyebrow">Signature Pieces</span>
+          <span class="eyebrow">Fine Jewellery Boutique</span>
           <h2 id="signature-title">An Expression of Excellence.</h2>
         </div>
-        <p class="head-note">Select any piece to inspect details or add it to your private viewing selection.</p>
+        <p class="head-note">Demo catalogue prices in INR (₹) · Select any piece to inspect details, save to wishlist, or add to bag.</p>
       </div>
-      <div class="sig-tabs" role="tablist" aria-label="Filter signature pieces">
-        <button type="button" class="sig-tab active" role="tab" aria-selected="true" data-filter="all">All Pieces</button>
-        <button type="button" class="sig-tab" role="tab" aria-selected="false" data-filter="celeste">Rings</button>
-        <button type="button" class="sig-tab" role="tab" aria-selected="false" data-filter="aurelia">Necklaces</button>
-        <button type="button" class="sig-tab" role="tab" aria-selected="false" data-filter="etoile">Earrings</button>
-        <button type="button" class="sig-tab" role="tab" aria-selected="false" data-filter="serene">Bracelets</button>
+
+      <div class="shop-toolbar">
+        <div class="shop-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="shopSearch" type="search" placeholder="Search necklaces, rings, earrings..." aria-label="Search jewellery products">
+          <button type="button" class="shop-clear" id="clearSearch" hidden>Clear</button>
+        </div>
+        <div class="shop-controls-right">
+          <span class="shop-meta-note" id="shopCount">Showing 8 of 8 pieces</span>
+          <select class="shop-sort" id="shopSort" aria-label="Sort jewellery">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="newest">Newest</option>
+            <option value="bestseller">Bestsellers</option>
+          </select>
+        </div>
       </div>
-      <div class="grid4">
-        <article class="prod rv" data-id="celeste" data-cat="18K Gold · Solitaire" data-title="Celeste Diamond Ring" data-desc="A brilliant-cut solitaire in polished gold." data-detail="Hand-set to invite maximum light through its four-prong gallery, the Celeste Diamond Ring balances classical poise with modern architectural precision." data-img="https://images.unsplash.com/photo-1787520320974-96faac877506?auto=format&fit=crop&w=1100&q=85">
+
+      <div class="sig-tabs" role="tablist" aria-label="Shop by category">
+        <button type="button" class="sig-tab active" role="tab" aria-selected="true" data-filter="all">All Jewellery</button>
+        <button type="button" class="sig-tab" role="tab" aria-selected="false" data-filter="necklaces">Necklaces</button>
+        <button type="button" class="sig-tab" role="tab" aria-selected="false" data-filter="rings">Rings</button>
+        <button type="button" class="sig-tab" role="tab" aria-selected="false" data-filter="earrings">Earrings</button>
+        <button type="button" class="sig-tab" role="tab" aria-selected="false" data-filter="bracelets">Bracelets</button>
+        <button type="button" class="sig-tab" role="tab" aria-selected="false" data-filter="new">New Arrivals</button>
+      </div>
+
+      <div class="grid4" id="shopGrid">
+        <article class="prod rv" data-id="celeste" data-category="rings" data-badge="BESTSELLER" data-bestseller="1" data-newest="3" data-price="145000" data-orig="165000" data-cat="18K Gold · Solitaire" data-material="18K Yellow Gold · 1.2ct VS1 Diamond · Hand-Set" data-title="Celeste Diamond Ring" data-desc="A brilliant-cut solitaire in polished gold." data-detail="Hand-set to invite maximum light through its four-prong gallery, the Celeste Diamond Ring balances classical poise with modern architectural precision." data-img="https://images.unsplash.com/photo-1787520320974-96faac877506?auto=format&fit=crop&w=1100&q=85">
           <div class="prod-frame">
+            <span class="prod-badge">BESTSELLER</span>
+            <button type="button" class="wish-btn" aria-label="Save Celeste Diamond Ring to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7-4.6-9.2-8.7C1 8.4 2.9 4.5 6.8 4.5c2.2 0 3.9 1.2 5.2 2.8 1.3-1.6 3-2.8 5.2-2.8 3.9 0 5.8 3.9 4 7.3-2.2 4.1-9.2 8.7-9.2 8.7z"/></svg></button>
             <div class="ph rv-img"><img class="tone-warm" src="https://images.unsplash.com/photo-1787520320974-96faac877506?auto=format&fit=crop&w=900&q=85" alt="Celeste Diamond Ring — brilliant-cut diamond solitaire ring in polished 18K gold" loading="lazy"></div>
           </div>
           <div class="prod-meta">
             <span class="prod-cat">18K Gold · Solitaire</span>
             <h3>Celeste Diamond Ring</h3>
             <p>A brilliant-cut solitaire in polished gold.</p>
-            <button type="button" class="prod-cta"><span>Discover Piece</span><span aria-hidden="true">→</span></button>
+            <div class="prod-price"><span class="price-now">₹1,45,000</span><del class="price-was">₹1,65,000</del><span class="price-off">12% OFF</span></div>
+            <div class="prod-actions">
+              <button type="button" class="btn-qv">Quick View</button>
+              <button type="button" class="btn-add">Add to Bag</button>
+            </div>
           </div>
         </article>
 
-        <article class="prod rv d1" data-id="aurelia" data-cat="18K Gold · Pearl" data-title="Aurelia Gold Necklace" data-desc="Fine gold links with a single pearl." data-detail="Suspended inside a sculpted oval frame of warm gold, a luminous pearl rests quietly at the collarbone—refined enough for daily wear and poised for evening." data-img="https://images.unsplash.com/photo-1786052337709-6ac9a81e9fc4?auto=format&fit=crop&w=1100&q=85">
+        <article class="prod rv d1" data-id="aurelia" data-category="necklaces" data-badge="NEW ARRIVAL" data-bestseller="0" data-newest="8" data-price="84500" data-orig="" data-cat="18K Gold · Pearl" data-material="18K Yellow Gold · South Sea Pearl · 45cm Chain" data-title="Aurelia Gold Necklace" data-desc="Fine gold links with a single pearl." data-detail="Suspended inside a sculpted oval frame of warm gold, a luminous pearl rests quietly at the collarbone—refined enough for daily wear and poised for evening." data-img="https://images.unsplash.com/photo-1786052337709-6ac9a81e9fc4?auto=format&fit=crop&w=1100&q=85">
           <div class="prod-frame">
+            <span class="prod-badge">NEW ARRIVAL</span>
+            <button type="button" class="wish-btn" aria-label="Save Aurelia Gold Necklace to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7-4.6-9.2-8.7C1 8.4 2.9 4.5 6.8 4.5c2.2 0 3.9 1.2 5.2 2.8 1.3-1.6 3-2.8 5.2-2.8 3.9 0 5.8 3.9 4 7.3-2.2 4.1-9.2 8.7-9.2 8.7z"/></svg></button>
             <div class="ph rv-img d1"><img class="tone-warm" src="https://images.unsplash.com/photo-1786052337709-6ac9a81e9fc4?auto=format&fit=crop&w=900&q=85" alt="Aurelia Gold Necklace — fine gold chain holding a single pearl inside a sculpted gold frame" loading="lazy"></div>
           </div>
           <div class="prod-meta">
             <span class="prod-cat">18K Gold · Pearl</span>
             <h3>Aurelia Gold Necklace</h3>
             <p>Fine gold links with a single pearl.</p>
-            <button type="button" class="prod-cta"><span>Discover Piece</span><span aria-hidden="true">→</span></button>
+            <div class="prod-price"><span class="price-now">₹84,500</span></div>
+            <div class="prod-actions">
+              <button type="button" class="btn-qv">Quick View</button>
+              <button type="button" class="btn-add">Add to Bag</button>
+            </div>
           </div>
         </article>
 
-        <article class="prod rv d2" data-id="etoile" data-cat="18K Gold · Drop" data-title="Étoile Diamond Earrings" data-desc="Drop earrings that catch every flicker of light." data-detail="Fluid teardrops of mirror-polished gold cradle finely textured pavé centres, engineered to move effortlessly with every turn of the head." data-img="https://images.unsplash.com/photo-1705326453273-1c35d7dad309?auto=format&fit=crop&w=1100&q=85">
+        <article class="prod rv d2" data-id="etoile" data-category="earrings" data-badge="EXCLUSIVE" data-bestseller="1" data-newest="4" data-price="112000" data-orig="128000" data-cat="18K Gold · Drop" data-material="18K Yellow Gold · Pavé Diamonds · Mirror Polish" data-title="Étoile Diamond Earrings" data-desc="Drop earrings that catch every flicker of light." data-detail="Fluid teardrops of mirror-polished gold cradle finely textured pavé centres, engineered to move effortlessly with every turn of the head." data-img="https://images.unsplash.com/photo-1705326453273-1c35d7dad309?auto=format&fit=crop&w=1100&q=85">
           <div class="prod-frame">
+            <span class="prod-badge">EXCLUSIVE</span>
+            <button type="button" class="wish-btn" aria-label="Save Étoile Diamond Earrings to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7-4.6-9.2-8.7C1 8.4 2.9 4.5 6.8 4.5c2.2 0 3.9 1.2 5.2 2.8 1.3-1.6 3-2.8 5.2-2.8 3.9 0 5.8 3.9 4 7.3-2.2 4.1-9.2 8.7-9.2 8.7z"/></svg></button>
             <div class="ph rv-img d2"><img src="https://images.unsplash.com/photo-1705326453273-1c35d7dad309?auto=format&fit=crop&w=900&q=85" alt="Étoile Diamond Earrings — sculptural gold teardrop drop earrings on an ivory stand" loading="lazy"></div>
           </div>
           <div class="prod-meta">
             <span class="prod-cat">18K Gold · Drop</span>
             <h3>Étoile Diamond Earrings</h3>
             <p>Drop earrings that catch every flicker of light.</p>
-            <button type="button" class="prod-cta"><span>Discover Piece</span><span aria-hidden="true">→</span></button>
+            <div class="prod-price"><span class="price-now">₹1,12,000</span><del class="price-was">₹1,28,000</del><span class="price-off">13% OFF</span></div>
+            <div class="prod-actions">
+              <button type="button" class="btn-qv">Quick View</button>
+              <button type="button" class="btn-add">Add to Bag</button>
+            </div>
           </div>
         </article>
 
-        <article class="prod rv d3" data-id="serene" data-cat="18K Gold · Bracelet" data-title="Serene Gold Bracelet" data-desc="A smooth, fluid line of hand-finished gold." data-detail="Intricate openwork curves lined with fine brilliance wrap the wrist in continuous warmth, secured with a concealed clasp finished entirely by hand." data-img="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1100&q=85">
+        <article class="prod rv d3" data-id="serene" data-category="bracelets" data-badge="LIMITED EDITION" data-bestseller="0" data-newest="5" data-price="96000" data-orig="" data-cat="18K Gold · Bracelet" data-material="18K Rose Gold · Micro-Pavé Diamonds · Concealed Clasp" data-title="Serene Gold Bracelet" data-desc="A smooth, fluid line of hand-finished gold." data-detail="Intricate openwork curves lined with fine brilliance wrap the wrist in continuous warmth, secured with a concealed clasp finished entirely by hand." data-img="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1100&q=85">
           <div class="prod-frame">
+            <span class="prod-badge">LIMITED EDITION</span>
+            <button type="button" class="wish-btn" aria-label="Save Serene Gold Bracelet to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7-4.6-9.2-8.7C1 8.4 2.9 4.5 6.8 4.5c2.2 0 3.9 1.2 5.2 2.8 1.3-1.6 3-2.8 5.2-2.8 3.9 0 5.8 3.9 4 7.3-2.2 4.1-9.2 8.7-9.2 8.7z"/></svg></button>
             <div class="ph rv-img d3"><img class="tone-soft" src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85" alt="Serene Gold Bracelet — finely crafted gold and diamond openwork bracelet" loading="lazy"></div>
           </div>
           <div class="prod-meta">
             <span class="prod-cat">18K Gold · Bracelet</span>
             <h3>Serene Gold Bracelet</h3>
             <p>A smooth, fluid line of hand-finished gold.</p>
-            <button type="button" class="prod-cta"><span>Discover Piece</span><span aria-hidden="true">→</span></button>
+            <div class="prod-price"><span class="price-now">₹96,000</span></div>
+            <div class="prod-actions">
+              <button type="button" class="btn-qv">Quick View</button>
+              <button type="button" class="btn-add">Add to Bag</button>
+            </div>
           </div>
         </article>
+
+        <article class="prod rv" data-id="lumiere" data-category="rings" data-badge="NEW ARRIVAL" data-bestseller="0" data-newest="7" data-price="172000" data-orig="195000" data-cat="18K Gold · Pavé Ring" data-material="18K Yellow Gold · 0.95ct Cushion Pavé Cluster" data-title="Lumière Pavé Ring" data-desc="Nine-stone diamond cluster set in brushed gold." data-detail="A luminous square cluster of brilliant-cut diamonds anchored on twin cathedral shoulders of solid 18K gold." data-img="https://images.unsplash.com/photo-1758995115669-b2fe9b7fd9a1?auto=format&fit=crop&w=1100&q=85">
+          <div class="prod-frame">
+            <span class="prod-badge">NEW ARRIVAL</span>
+            <button type="button" class="wish-btn" aria-label="Save Lumière Pavé Ring to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7-4.6-9.2-8.7C1 8.4 2.9 4.5 6.8 4.5c2.2 0 3.9 1.2 5.2 2.8 1.3-1.6 3-2.8 5.2-2.8 3.9 0 5.8 3.9 4 7.3-2.2 4.1-9.2 8.7-9.2 8.7z"/></svg></button>
+            <div class="ph rv-img"><img src="https://images.unsplash.com/photo-1758995115669-b2fe9b7fd9a1?auto=format&fit=crop&w=900&q=85" alt="Lumière Pavé Ring — gold ring set with nine brilliant-cut diamonds" loading="lazy"></div>
+          </div>
+          <div class="prod-meta">
+            <span class="prod-cat">18K Gold · Pavé Ring</span>
+            <h3>Lumière Pavé Ring</h3>
+            <p>Nine-stone diamond cluster set in brushed gold.</p>
+            <div class="prod-price"><span class="price-now">₹1,72,000</span><del class="price-was">₹1,95,000</del><span class="price-off">12% OFF</span></div>
+            <div class="prod-actions">
+              <button type="button" class="btn-qv">Quick View</button>
+              <button type="button" class="btn-add">Add to Bag</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="prod rv d1" data-id="nocturne" data-category="necklaces" data-badge="EXCLUSIVE" data-bestseller="1" data-newest="6" data-price="118500" data-orig="" data-cat="18K Gold · Onyx" data-material="18K Yellow Gold · Hand-Cut Black Onyx · Twin Chain" data-title="Nocturne Onyx Pendant" data-desc="Bevelled obsidian onyx framed in warm gold." data-detail="Architectural bevels of 18K gold frame a deep black onyx tablet suspended on an articulated figaro-and-cable twin chain." data-img="https://images.unsplash.com/photo-1695222547193-b176a07224f1?auto=format&fit=crop&w=1100&q=85">
+          <div class="prod-frame">
+            <span class="prod-badge">EXCLUSIVE</span>
+            <button type="button" class="wish-btn" aria-label="Save Nocturne Onyx Pendant to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7-4.6-9.2-8.7C1 8.4 2.9 4.5 6.8 4.5c2.2 0 3.9 1.2 5.2 2.8 1.3-1.6 3-2.8 5.2-2.8 3.9 0 5.8 3.9 4 7.3-2.2 4.1-9.2 8.7-9.2 8.7z"/></svg></button>
+            <div class="ph rv-img d1"><img src="https://images.unsplash.com/photo-1695222547193-b176a07224f1?auto=format&fit=crop&w=900&q=85" alt="Nocturne Onyx Pendant — gold bevelled black onyx pendant on layered gold chains" loading="lazy"></div>
+          </div>
+          <div class="prod-meta">
+            <span class="prod-cat">18K Gold · Onyx</span>
+            <h3>Nocturne Onyx Pendant</h3>
+            <p>Bevelled obsidian onyx framed in warm gold.</p>
+            <div class="prod-price"><span class="price-now">₹1,18,500</span></div>
+            <div class="prod-actions">
+              <button type="button" class="btn-qv">Quick View</button>
+              <button type="button" class="btn-add">Add to Bag</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="prod rv d2" data-id="coeur" data-category="necklaces" data-badge="BESTSELLER" data-bestseller="1" data-newest="2" data-price="134000" data-orig="149000" data-cat="18K White Gold · Diamond" data-material="18K White Gold · 0.85ct Pavé Diamonds · Bead Chain" data-title="Cœur Diamond Pendant" data-desc="Open-heart silhouette pavé-set in white gold." data-detail="Delicate round-brilliant diamonds trace an open heart silhouette, suspended from a luminous 18K white-gold bead chain." data-img="https://images.unsplash.com/photo-1588444837495-c6cfeb53f32d?auto=format&fit=crop&w=1100&q=85">
+          <div class="prod-frame">
+            <span class="prod-badge">BESTSELLER</span>
+            <button type="button" class="wish-btn" aria-label="Save Cœur Diamond Pendant to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7-4.6-9.2-8.7C1 8.4 2.9 4.5 6.8 4.5c2.2 0 3.9 1.2 5.2 2.8 1.3-1.6 3-2.8 5.2-2.8 3.9 0 5.8 3.9 4 7.3-2.2 4.1-9.2 8.7-9.2 8.7z"/></svg></button>
+            <div class="ph rv-img d2"><img class="tone-warm" src="https://images.unsplash.com/photo-1588444837495-c6cfeb53f32d?auto=format&fit=crop&w=900&q=85" alt="Cœur Diamond Pendant — white gold pavé diamond open heart necklace" loading="lazy"></div>
+          </div>
+          <div class="prod-meta">
+            <span class="prod-cat">18K White Gold · Diamond</span>
+            <h3>Cœur Diamond Pendant</h3>
+            <p>Open-heart silhouette pavé-set in white gold.</p>
+            <div class="prod-price"><span class="price-now">₹1,34,000</span><del class="price-was">₹1,49,000</del><span class="price-off">10% OFF</span></div>
+            <div class="prod-actions">
+              <button type="button" class="btn-qv">Quick View</button>
+              <button type="button" class="btn-add">Add to Bag</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="prod rv d3" data-id="atelier" data-category="bracelets" data-badge="NEW ARRIVAL" data-bestseller="0" data-newest="8" data-price="78000" data-orig="" data-cat="18K Gold · Curb Link" data-material="18K Yellow Gold · Hand-Assembled Curb Links · Lobster Clasp" data-title="Atelier Chain Bracelet" data-desc="Hand-assembled gold links with architectural weight." data-detail="Precision-burnished curb links crafted from solid 18K gold for effortless everyday layering and heirloom durability." data-img="https://images.unsplash.com/photo-1787769499627-5f03e67076cb?auto=format&fit=crop&w=1100&q=85">
+          <div class="prod-frame">
+            <span class="prod-badge">NEW ARRIVAL</span>
+            <button type="button" class="wish-btn" aria-label="Save Atelier Chain Bracelet to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7-4.6-9.2-8.7C1 8.4 2.9 4.5 6.8 4.5c2.2 0 3.9 1.2 5.2 2.8 1.3-1.6 3-2.8 5.2-2.8 3.9 0 5.8 3.9 4 7.3-2.2 4.1-9.2 8.7-9.2 8.7z"/></svg></button>
+            <div class="ph rv-img d3"><img src="https://images.unsplash.com/photo-1787769499627-5f03e67076cb?auto=format&fit=crop&w=900&q=85" alt="Atelier Chain Bracelet — handcrafted 18K gold link bracelets on black velvet" loading="lazy"></div>
+          </div>
+          <div class="prod-meta">
+            <span class="prod-cat">18K Gold · Curb Link</span>
+            <h3>Atelier Chain Bracelet</h3>
+            <p>Hand-assembled gold links with architectural weight.</p>
+            <div class="prod-price"><span class="price-now">₹78,000</span></div>
+            <div class="prod-actions">
+              <button type="button" class="btn-qv">Quick View</button>
+              <button type="button" class="btn-add">Add to Bag</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="shop-empty" id="shopEmpty" hidden>
+        <h3>No Pieces Found</h3>
+        <p>No jewellery matches your current search or category selection. Try clearing your filter to explore the full AURELLE collection.</p>
+        <button type="button" class="btn-primary" id="resetShopBtn">View All Jewellery</button>
+      </div>
+
+      <div class="store-assurance" aria-label="Maison AURELLE store assurances">
+        <div class="assurance-item">
+          <h4>Complimentary Insured Shipping</h4>
+          <p>Demo policy: Every AURELLE creation ships free with full transit insurance and discreet signature delivery.</p>
+        </div>
+        <div class="assurance-item">
+          <h4>Secure Checkout &amp; Certification</h4>
+          <p>Demo policy: Encrypted checkout paired with BIS-hallmarked gold and independent gemstone certification.</p>
+        </div>
+        <div class="assurance-item">
+          <h4>Signature Gift Packaging</h4>
+          <p>Presented in our keepsake deep-burgundy velvet box tied with champagne-gold ribbon and a personal note.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -2063,13 +2426,40 @@ html[data-theme="light"] .modal{box-shadow:0 34px 80px -28px rgba(66,28,43,.28)}
     <div class="modal-body">
       <span class="eyebrow" id="pieceCat">Signature</span>
       <h3 id="pieceTitle">Piece Title</h3>
+      <div class="prod-price" id="piecePriceWrap"></div>
       <p id="pieceDesc"></p>
+      <div class="modal-material" id="pieceMaterial"></div>
       <p id="pieceDetail"></p>
       <div class="modal-actions">
-        <button type="button" class="btn-primary" id="savePieceBtn">Add to Viewing Selection</button>
-        <button type="button" class="link" id="inquirePieceBtn">Request Inquiry</button>
+        <button type="button" class="btn-primary" id="savePieceBtn">Add to Bag</button>
+        <button type="button" class="link" id="modalWishBtn">Save to Wishlist</button>
       </div>
       <div class="form-msg" id="pieceMsg" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Shopping Bag modal (persistent localStorage cart) -->
+<div class="backdrop" id="bagBackdrop" role="dialog" aria-modal="true" aria-labelledby="bagTitle" aria-hidden="true">
+  <div class="modal single">
+    <button type="button" class="modal-close" data-close="bagBackdrop" aria-label="Close shopping bag">×</button>
+    <div class="modal-body">
+      <span class="eyebrow">AURELLE Boutique</span>
+      <h3 id="bagTitle">Your Shopping Bag</h3>
+      <p>Complimentary insured shipping and signature gift packaging are included with every order (demo store).</p>
+      <ul class="tray-list" id="bagList" hidden></ul>
+      <p class="bag-empty" id="bagEmpty">Your shopping bag is currently empty. Explore our Signature Pieces to add a creation.</p>
+      <div class="bag-summary" id="bagSummary" hidden>
+        <div class="bag-row"><span>Subtotal</span><span id="bagSubtotal">₹0</span></div>
+        <div class="bag-row"><span>Insured Shipping</span><span>Complimentary</span></div>
+        <div class="bag-row"><span>Gift Packaging</span><span>Included</span></div>
+        <div class="bag-row total"><span>Total (Demo)</span><span id="bagTotal">₹0</span></div>
+      </div>
+      <div class="bag-actions" id="bagActions" hidden>
+        <button type="button" class="btn-primary" id="bagCheckoutBtn">Complete Demo Order</button>
+        <button type="button" class="link" id="bagViewingBtn">Book Private Viewing</button>
+      </div>
+      <div class="form-msg" id="bagMsg" role="status" aria-live="polite"></div>
     </div>
   </div>
 </div>
@@ -2396,21 +2786,90 @@ html[data-theme="light"] .modal{box-shadow:0 34px 80px -28px rgba(66,28,43,.28)}
     }
   }
 
-  // Signature Pieces filter tabs
+  // Shop filtering, live search, sorting, persistent Wishlist & Shopping Bag
+  var shopGrid = document.getElementById('shopGrid');
+  var prodCards = Array.prototype.slice.call(document.querySelectorAll('.prod'));
+  var origOrder = prodCards.slice();
   var sigTabs = document.querySelectorAll('.sig-tab');
-  var prodCards = document.querySelectorAll('.prod');
+  var shopSearch = document.getElementById('shopSearch');
+  var clearSearch = document.getElementById('clearSearch');
+  var shopSort = document.getElementById('shopSort');
+  var shopCount = document.getElementById('shopCount');
+  var shopEmpty = document.getElementById('shopEmpty');
+  var resetShopBtn = document.getElementById('resetShopBtn');
+  var activeFilter = 'all';
+
+  function formatINR(n){
+    return '₹' + Number(n || 0).toLocaleString('en-IN');
+  }
+
+  function applyShop(){
+    var q = shopSearch ? shopSearch.value.trim().toLowerCase() : '';
+    if(clearSearch) clearSearch.hidden = !q;
+
+    var sortVal = shopSort ? shopSort.value : 'featured';
+    var sorted = origOrder.slice();
+    if(sortVal === 'price-asc'){
+      sorted.sort(function(a, b){ return Number(a.dataset.price) - Number(b.dataset.price); });
+    } else if(sortVal === 'price-desc'){
+      sorted.sort(function(a, b){ return Number(b.dataset.price) - Number(a.dataset.price); });
+    } else if(sortVal === 'newest'){
+      sorted.sort(function(a, b){ return Number(b.dataset.newest || 0) - Number(a.dataset.newest || 0); });
+    } else if(sortVal === 'bestseller'){
+      sorted.sort(function(a, b){ return Number(b.dataset.bestseller || 0) - Number(a.dataset.bestseller || 0); });
+    }
+    if(shopGrid){
+      sorted.forEach(function(card){ shopGrid.appendChild(card); });
+    }
+
+    var shown = 0;
+    sorted.forEach(function(card){
+      var cat = card.dataset.category || '';
+      var badge = card.dataset.badge || '';
+      var hay = (card.dataset.title + ' ' + card.dataset.cat + ' ' + cat + ' ' + card.dataset.desc + ' ' + card.dataset.material).toLowerCase();
+      var matchCat = activeFilter === 'all' || (activeFilter === 'new' ? badge === 'NEW ARRIVAL' : cat === activeFilter);
+      var matchQ = !q || hay.indexOf(q) !== -1;
+      var vis = matchCat && matchQ;
+      card.classList.toggle('is-hidden', !vis);
+      if(vis){
+        card.classList.add('in');
+        var imgWrap = card.querySelector('.rv-img');
+        if(imgWrap) imgWrap.classList.add('in');
+        shown++;
+      }
+    });
+    if(shopCount) shopCount.textContent = 'Showing ' + shown + ' of ' + origOrder.length + ' pieces';
+    if(shopEmpty) shopEmpty.hidden = shown > 0;
+  }
+
   sigTabs.forEach(function(tab){
     tab.addEventListener('click', function(){
-      var filter = tab.dataset.filter;
+      activeFilter = tab.dataset.filter || 'all';
       sigTabs.forEach(function(t){
         var on = t === tab;
         t.classList.toggle('active', on);
         t.setAttribute('aria-selected', on ? 'true' : 'false');
       });
-      prodCards.forEach(function(card){
-        card.classList.toggle('is-hidden', filter !== 'all' && card.dataset.id !== filter);
-      });
+      applyShop();
     });
+  });
+  if(shopSearch) shopSearch.addEventListener('input', applyShop);
+  if(clearSearch) clearSearch.addEventListener('click', function(){
+    shopSearch.value = '';
+    applyShop();
+    shopSearch.focus();
+  });
+  if(shopSort) shopSort.addEventListener('change', applyShop);
+  if(resetShopBtn) resetShopBtn.addEventListener('click', function(){
+    if(shopSearch) shopSearch.value = '';
+    if(shopSort) shopSort.value = 'featured';
+    activeFilter = 'all';
+    sigTabs.forEach(function(t){
+      var on = t.dataset.filter === 'all';
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    applyShop();
   });
 
   // Graceful image fallback
@@ -2437,37 +2896,129 @@ html[data-theme="light"] .modal{box-shadow:0 34px 80px -28px rgba(66,28,43,.28)}
     reveals.forEach(function(el){ el.classList.add('in'); });
   }
 
-  // Private viewing selection state
-  var tray = [];
+  // Persistent Wishlist & Shopping Bag + Modals state
+  var wishlist = [];
+  var bag = [];
+  try{
+    wishlist = JSON.parse(localStorage.getItem('aurelle_wish') || '[]');
+    if(!Array.isArray(wishlist)) wishlist = [];
+  }catch(e){ wishlist = []; }
+  try{
+    bag = JSON.parse(localStorage.getItem('aurelle_bag') || '[]');
+    if(!Array.isArray(bag)) bag = [];
+  }catch(e){ bag = []; }
+
   var currentPiece = null;
   var lastFocused = null;
   var bagCount = document.getElementById('bagCount');
   var bagBtn = document.getElementById('bagBtn');
   var pieceBackdrop = document.getElementById('pieceBackdrop');
+  var bagBackdrop = document.getElementById('bagBackdrop');
   var viewingBackdrop = document.getElementById('viewingBackdrop');
+  var bagList = document.getElementById('bagList');
+  var bagEmpty = document.getElementById('bagEmpty');
+  var bagSummary = document.getElementById('bagSummary');
+  var bagActions = document.getElementById('bagActions');
+  var bagSubtotal = document.getElementById('bagSubtotal');
+  var bagTotal = document.getElementById('bagTotal');
+  var bagMsg = document.getElementById('bagMsg');
   var trayList = document.getElementById('trayList');
   var viewingMsg = document.getElementById('viewingMsg');
   var pieceMsg = document.getElementById('pieceMsg');
 
+  function saveWish(){
+    try{ localStorage.setItem('aurelle_wish', JSON.stringify(wishlist)); }catch(e){}
+  }
+  function saveBag(){
+    try{ localStorage.setItem('aurelle_bag', JSON.stringify(bag)); }catch(e){}
+  }
+
+  function syncWishlistUI(){
+    prodCards.forEach(function(card){
+      var on = wishlist.indexOf(card.dataset.id) !== -1;
+      var btn = card.querySelector('.wish-btn');
+      if(btn){
+        btn.classList.toggle('is-wished', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+    });
+    var mw = document.getElementById('modalWishBtn');
+    if(mw && currentPiece){
+      mw.textContent = wishlist.indexOf(currentPiece.id) !== -1 ? 'Saved in Wishlist ♥' : 'Save to Wishlist';
+    }
+  }
+
+  function toggleWish(id){
+    var idx = wishlist.indexOf(id);
+    if(idx === -1) wishlist.push(id);
+    else wishlist.splice(idx, 1);
+    saveWish();
+    syncWishlistUI();
+  }
+
+  function addToBag(item){
+    var found = null;
+    for(var i = 0; i < bag.length; i++){
+      if(bag[i].id === item.id){ found = bag[i]; break; }
+    }
+    if(found) found.qty += 1;
+    else bag.push({ id: item.id, title: item.title, cat: item.cat, price: Number(item.price), img: item.img, qty: 1 });
+    saveBag();
+    updateBag();
+  }
+
   function updateBag(){
-    bagCount.textContent = tray.length;
-    bagCount.classList.toggle('has-items', tray.length > 0);
-    bagBtn.setAttribute('aria-label', 'Open private viewing selection (' + tray.length + ' selected)');
+    var totalQty = 0;
+    var subtotal = 0;
+    bag.forEach(function(item){
+      totalQty += item.qty;
+      subtotal += item.price * item.qty;
+    });
+    bagCount.textContent = totalQty;
+    bagCount.classList.toggle('has-items', totalQty > 0);
+    bagBtn.setAttribute('aria-label', 'Open shopping bag (' + totalQty + ' items)');
+
+    if(!bag.length){
+      bagList.hidden = true;
+      bagList.innerHTML = '';
+      if(bagEmpty) bagEmpty.hidden = false;
+      if(bagSummary) bagSummary.hidden = true;
+      if(bagActions) bagActions.hidden = true;
+    } else {
+      bagList.hidden = false;
+      if(bagEmpty) bagEmpty.hidden = true;
+      if(bagSummary) bagSummary.hidden = false;
+      if(bagActions) bagActions.hidden = false;
+      if(bagSubtotal) bagSubtotal.textContent = formatINR(subtotal);
+      if(bagTotal) bagTotal.textContent = formatINR(subtotal);
+      bagList.innerHTML = bag.map(function(p){
+        return '<li>' +
+          '<img class="tray-thumb" src="' + p.img + '" alt="">' +
+          '<div class="tray-info"><strong>' + p.title + '</strong><span>' + formatINR(p.price) + ' · ' + p.cat + '</span></div>' +
+          '<div class="bag-qty" aria-label="Quantity">' +
+            '<button type="button" data-bag-dec="' + p.id + '" aria-label="Decrease quantity">−</button>' +
+            '<span>' + p.qty + '</span>' +
+            '<button type="button" data-bag-inc="' + p.id + '" aria-label="Increase quantity">+</button>' +
+          '</div>' +
+          '<button type="button" class="tray-rm" data-bag-rm="' + p.id + '" aria-label="Remove ' + p.title + '">Remove</button>' +
+        '</li>';
+      }).join('');
+    }
     renderTray();
   }
 
   function renderTray(){
-    if(!tray.length){
+    if(!trayList) return;
+    if(!bag.length){
       trayList.hidden = true;
       trayList.innerHTML = '';
       return;
     }
     trayList.hidden = false;
-    trayList.innerHTML = tray.map(function(p){
+    trayList.innerHTML = bag.map(function(p){
       return '<li>' +
         '<img class="tray-thumb" src="' + p.img + '" alt="">' +
-        '<div class="tray-info"><strong>' + p.title + '</strong><span>' + p.cat + '</span></div>' +
-        '<button type="button" class="tray-rm" data-remove="' + p.id + '" aria-label="Remove ' + p.title + '">Remove</button>' +
+        '<div class="tray-info"><strong>' + p.title + ' (×' + p.qty + ')</strong><span>' + formatINR(p.price * p.qty) + '</span></div>' +
       '</li>';
     }).join('');
   }
@@ -2482,43 +3033,91 @@ html[data-theme="light"] .modal{box-shadow:0 34px 80px -28px rgba(66,28,43,.28)}
   }
 
   function closeModal(el){
+    if(!el) return;
     el.classList.remove('open');
     el.setAttribute('aria-hidden', 'true');
-    if(!pieceBackdrop.classList.contains('open') && !viewingBackdrop.classList.contains('open')){
+    if(!pieceBackdrop.classList.contains('open') && !bagBackdrop.classList.contains('open') && !viewingBackdrop.classList.contains('open')){
       document.body.style.overflow = '';
     }
     if(lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
   }
 
-  // Open piece quick-view
-  document.querySelectorAll('.prod').forEach(function(card){
-    card.addEventListener('click', function(){
-      currentPiece = {
-        id: card.dataset.id,
-        cat: card.dataset.cat,
-        title: card.dataset.title,
-        desc: card.dataset.desc,
-        detail: card.dataset.detail,
-        img: card.dataset.img
-      };
-      document.getElementById('pieceCat').textContent = currentPiece.cat;
-      document.getElementById('pieceTitle').textContent = currentPiece.title;
-      document.getElementById('pieceDesc').textContent = currentPiece.desc;
-      document.getElementById('pieceDetail').textContent = currentPiece.detail;
-      var pi = document.getElementById('pieceImg');
-      pi.classList.remove('fail');
-      pi.src = currentPiece.img;
-      pi.alt = currentPiece.title;
-      pieceMsg.textContent = '';
-      pieceMsg.classList.remove('show');
-      var saveBtn = document.getElementById('savePieceBtn');
-      var exists = tray.some(function(p){ return p.id === currentPiece.id; });
-      saveBtn.textContent = exists ? 'Saved in Selection' : 'Add to Viewing Selection';
-      openModal(pieceBackdrop);
+  function cardToPiece(card){
+    return {
+      id: card.dataset.id,
+      cat: card.dataset.cat,
+      title: card.dataset.title,
+      desc: card.dataset.desc,
+      detail: card.dataset.detail,
+      material: card.dataset.material || '',
+      price: Number(card.dataset.price || 0),
+      orig: card.dataset.orig ? Number(card.dataset.orig) : 0,
+      img: card.dataset.img
+    };
+  }
+
+  function openQuickView(piece){
+    currentPiece = piece;
+    document.getElementById('pieceCat').textContent = currentPiece.cat;
+    document.getElementById('pieceTitle').textContent = currentPiece.title;
+    document.getElementById('pieceDesc').textContent = currentPiece.desc;
+    document.getElementById('pieceMaterial').textContent = currentPiece.material;
+    document.getElementById('pieceDetail').textContent = currentPiece.detail;
+
+    var pw = document.getElementById('piecePriceWrap');
+    if(pw){
+      var html = '<span class="price-now">' + formatINR(currentPiece.price) + '</span>';
+      if(currentPiece.orig > currentPiece.price){
+        var pct = Math.round((1 - currentPiece.price / currentPiece.orig) * 100);
+        html += '<del class="price-was">' + formatINR(currentPiece.orig) + '</del><span class="price-off">' + pct + '% OFF</span>';
+      }
+      pw.innerHTML = html;
+    }
+
+    var pi = document.getElementById('pieceImg');
+    pi.classList.remove('fail');
+    pi.src = currentPiece.img;
+    pi.alt = currentPiece.title;
+    pieceMsg.textContent = '';
+    pieceMsg.classList.remove('show');
+    syncWishlistUI();
+    openModal(pieceBackdrop);
+  }
+
+  // Card interactions (Quick View, Add to Bag, Wishlist)
+  prodCards.forEach(function(card){
+    var piece = cardToPiece(card);
+    var wishBtn = card.querySelector('.wish-btn');
+    var qvBtn = card.querySelector('.btn-qv');
+    var addBtn = card.querySelector('.btn-add');
+
+    if(wishBtn){
+      wishBtn.addEventListener('click', function(e){
+        e.stopPropagation();
+        toggleWish(piece.id);
+      });
+    }
+    if(qvBtn){
+      qvBtn.addEventListener('click', function(e){
+        e.stopPropagation();
+        openQuickView(piece);
+      });
+    }
+    if(addBtn){
+      addBtn.addEventListener('click', function(e){
+        e.stopPropagation();
+        addToBag(piece);
+        addBtn.textContent = 'Added ✓';
+        setTimeout(function(){ addBtn.textContent = 'Add to Bag'; }, 1200);
+      });
+    }
+    card.addEventListener('click', function(e){
+      if(e.target.closest('button')) return;
+      openQuickView(piece);
     });
   });
 
-  // Collection cards smoothly open signature piece preview after scroll
+  // Collection cards scroll smoothly to Signature section
   document.querySelectorAll('.cat[data-piece]').forEach(function(link){
     link.addEventListener('click', function(e){
       var target = document.querySelector('.prod[data-id="' + link.dataset.piece + '"]');
@@ -2530,47 +3129,68 @@ html[data-theme="light"] .modal{box-shadow:0 34px 80px -28px rgba(66,28,43,.28)}
 
   document.getElementById('savePieceBtn').addEventListener('click', function(){
     if(!currentPiece) return;
-    if(!tray.some(function(p){ return p.id === currentPiece.id; })){
-      tray.push(currentPiece);
-      updateBag();
-      this.textContent = 'Saved in Selection';
-      pieceMsg.textContent = currentPiece.title + ' has been added to your private viewing selection.';
-    } else {
-      pieceMsg.textContent = currentPiece.title + ' is already in your private viewing selection.';
-    }
+    addToBag(currentPiece);
+    pieceMsg.textContent = currentPiece.title + ' has been added to your shopping bag.';
     pieceMsg.classList.add('show');
   });
 
-  document.getElementById('inquirePieceBtn').addEventListener('click', function(){
-    if(!currentPiece) return;
-    if(!tray.some(function(p){ return p.id === currentPiece.id; })){
-      tray.push(currentPiece);
-      updateBag();
-    }
-    var note = document.getElementById('vNote');
-    if(!note.value) note.value = 'Interested in ' + currentPiece.title + '.';
-    closeModal(pieceBackdrop);
-    viewingMsg.classList.remove('show');
-    openModal(viewingBackdrop);
-  });
+  var modalWishBtn = document.getElementById('modalWishBtn');
+  if(modalWishBtn){
+    modalWishBtn.addEventListener('click', function(){
+      if(!currentPiece) return;
+      toggleWish(currentPiece.id);
+    });
+  }
 
-  // Bag icon & CTA buttons open private viewing modal
+  // Bag modal controls
   bagBtn.addEventListener('click', function(){
-    viewingMsg.classList.remove('show');
-    openModal(viewingBackdrop);
+    if(bagMsg) bagMsg.classList.remove('show');
+    openModal(bagBackdrop);
   });
+  bagList.addEventListener('click', function(e){
+    var inc = e.target.getAttribute('data-bag-inc');
+    var dec = e.target.getAttribute('data-bag-dec');
+    var rm = e.target.getAttribute('data-bag-rm');
+    if(inc){
+      for(var i = 0; i < bag.length; i++){ if(bag[i].id === inc){ bag[i].qty += 1; break; } }
+      saveBag(); updateBag();
+    } else if(dec){
+      for(var j = 0; j < bag.length; j++){
+        if(bag[j].id === dec){
+          if(bag[j].qty > 1) bag[j].qty -= 1;
+          else bag.splice(j, 1);
+          break;
+        }
+      }
+      saveBag(); updateBag();
+    } else if(rm){
+      bag = bag.filter(function(p){ return p.id !== rm; });
+      saveBag(); updateBag();
+    }
+  });
+  var bagCheckoutBtn = document.getElementById('bagCheckoutBtn');
+  if(bagCheckoutBtn){
+    bagCheckoutBtn.addEventListener('click', function(){
+      if(!bagMsg) return;
+      bagMsg.textContent = 'Demo checkout reserved! Our concierge will confirm your insured delivery and signature gift box shortly.';
+      bagMsg.classList.add('show');
+    });
+  }
+  var bagViewingBtn = document.getElementById('bagViewingBtn');
+  if(bagViewingBtn){
+    bagViewingBtn.addEventListener('click', function(){
+      closeModal(bagBackdrop);
+      viewingMsg.classList.remove('show');
+      openModal(viewingBackdrop);
+    });
+  }
+
+  // Private viewing buttons
   document.querySelectorAll('[data-open-viewing]').forEach(function(btn){
     btn.addEventListener('click', function(){
       viewingMsg.classList.remove('show');
       openModal(viewingBackdrop);
     });
-  });
-
-  trayList.addEventListener('click', function(e){
-    var id = e.target.getAttribute('data-remove');
-    if(!id) return;
-    tray = tray.filter(function(p){ return p.id !== id; });
-    updateBag();
   });
 
   document.getElementById('viewingForm').addEventListener('submit', function(e){
@@ -2587,18 +3207,26 @@ html[data-theme="light"] .modal{box-shadow:0 34px 80px -28px rgba(66,28,43,.28)}
       closeModal(document.getElementById(btn.getAttribute('data-close')));
     });
   });
-  [pieceBackdrop, viewingBackdrop].forEach(function(bd){
-    bd.addEventListener('click', function(e){
-      if(e.target === bd) closeModal(bd);
-    });
+  [pieceBackdrop, bagBackdrop, viewingBackdrop].forEach(function(bd){
+    if(bd){
+      bd.addEventListener('click', function(e){
+        if(e.target === bd) closeModal(bd);
+      });
+    }
   });
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape'){
       if(pieceBackdrop.classList.contains('open')) closeModal(pieceBackdrop);
+      else if(bagBackdrop && bagBackdrop.classList.contains('open')) closeModal(bagBackdrop);
       else if(viewingBackdrop.classList.contains('open')) closeModal(viewingBackdrop);
       else if(links.classList.contains('open')) setMenu(false);
     }
   });
+
+  // Initialize persisted Wishlist, Bag & Shop counts on load
+  syncWishlistUI();
+  updateBag();
+  applyShop();
 })();
 </script>
 </body>
