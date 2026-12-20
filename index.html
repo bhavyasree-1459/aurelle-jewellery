@@ -361,17 +361,36 @@ nav.sm .menu span,nav.menu-open .menu span{background:var(--burg)}
   inset:0;
   width:100%;
   height:100%;
+  perspective:1400px;
+  transition:transform .8s var(--ease-soft);
+  will-change:transform;
 }
 .hero-img .ph{
   position:absolute;
   inset:0;
   background:#191414;
+  transform-style:preserve-3d;
 }
 @media(min-width:921px){
   .hero-img .ph{left:20%;right:0}
 }
 .hero-img .ph::after{color:rgba(232,221,200,.14)}
-.hero-img .ph-pan{inset:-5% 0}
+.hero-img .ph-pan{
+  inset:-5% 0;
+  transform-style:preserve-3d;
+}
+.hero-float{
+  width:100%;
+  height:100%;
+  transform-style:preserve-3d;
+  will-change:transform;
+  animation:heroFloat3d 9.5s ease-in-out infinite alternate;
+}
+@keyframes heroFloat3d{
+  0%{transform:translate3d(0,0,0) rotateX(0deg) rotateY(0deg)}
+  50%{transform:translate3d(0,-7px,14px) rotateX(.85deg) rotateY(-1.15deg)}
+  100%{transform:translate3d(0,4px,6px) rotateX(-.55deg) rotateY(.95deg)}
+}
 .hero-img img{
   object-position:center 48%;
   transform:scale(1.07);
@@ -381,6 +400,49 @@ nav.sm .menu span,nav.menu-open .menu span{background:var(--burg)}
 @keyframes heroSettle{
   from{transform:scale(1.08) translateY(8px);opacity:.72}
   to{transform:scale(1) translateY(0);opacity:1}
+}
+/* soft studio key-light reflection behind the diamond */
+.hero-light{
+  position:absolute;
+  top:14%;right:8%;
+  width:min(46vw,620px);
+  height:min(46vw,620px);
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(228,202,148,.16) 0%,rgba(184,154,98,.06) 42%,transparent 70%);
+  z-index:2;
+  pointer-events:none;
+  mix-blend-mode:screen;
+  animation:lightBreathe 8s ease-in-out infinite alternate;
+}
+@keyframes lightBreathe{
+  0%{opacity:.55;transform:scale(.96) translate3d(0,0,0)}
+  100%{opacity:.95;transform:scale(1.06) translate3d(-10px,-8px,0)}
+}
+/* delicate floating gold motes (restrained, editorial) */
+.gold-motes{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  pointer-events:none;
+  overflow:hidden;
+}
+.gold-motes span{
+  position:absolute;
+  bottom:-10px;
+  left:var(--x,50%);
+  width:var(--s,3px);
+  height:var(--s,3px);
+  border-radius:50%;
+  background:radial-gradient(circle,#F5E6C4 0%,rgba(201,177,130,.7) 55%,transparent 100%);
+  box-shadow:0 0 8px rgba(228,202,148,.45);
+  opacity:0;
+  animation:moteRise var(--d,18s) linear var(--dl,0s) infinite;
+}
+@keyframes moteRise{
+  0%{transform:translate3d(0,0,0) scale(.7);opacity:0}
+  15%{opacity:var(--o,.34)}
+  80%{opacity:var(--o,.28)}
+  100%{transform:translate3d(var(--dx,16px),-85vh,0) scale(1.1);opacity:0}
 }
 /* directional deep burgundy & obsidian chiaroscuro scrim so left editorial typography glows while the diamond ring remains luminous */
 .hero-visual::after{
@@ -402,6 +464,7 @@ nav.sm .menu span,nav.menu-open .menu span{background:var(--burg)}
   pointer-events:none;
   opacity:0;
   animation:fadeOnly 1.6s .6s var(--ease-soft) forwards;
+  transition:transform .85s var(--ease-soft);
 }
 @keyframes fadeOnly{to{opacity:1}}
 
@@ -574,7 +637,23 @@ nav.sm .menu span,nav.menu-open .menu span{background:var(--burg)}
 }
 .chapter-item:hover{background:rgba(248,245,239,.48);color:var(--gold-ink)}
 
-/* luxury jewellery shimmer sheen + inner hairline frame on collection & signature card hover */
+/* luxury jewellery shimmer sheen + inner hairline frame + 3D tilt depth */
+.cat,.prod{
+  perspective:1100px;
+}
+.cat .ph,.prod .ph,.trio-item .ph{
+  box-shadow:inset 0 0 0 1px rgba(184,154,98,.18);
+  transform-style:preserve-3d;
+  transition:transform .55s var(--ease-soft),box-shadow .7s var(--ease);
+  will-change:transform;
+}
+.ph.has-border{
+  perspective:1200px;
+}
+.ph.has-border .ph-inner{
+  transition:transform .6s var(--ease-soft),box-shadow .7s var(--ease);
+  will-change:transform;
+}
 .cat .ph::before,.prod .ph::before{
   content:"";
   position:absolute;
@@ -586,7 +665,40 @@ nav.sm .menu span,nav.menu-open .menu span{background:var(--burg)}
   pointer-events:none;
 }
 .cat:hover .ph::before,.prod:hover .ph::before{transform:translateX(115%)}
-.cat .ph,.prod .ph{box-shadow:inset 0 0 0 1px rgba(184,154,98,.18)}
+
+/* subtle interactive 3D specular highlight on fine-pointer desktop */
+@media(hover:hover) and (pointer:fine){
+  .tilt-card{
+    --rx:0deg;
+    --ry:0deg;
+    --gx:50%;
+    --gy:50%;
+    --g-op:0;
+  }
+  .tilt-card .ph,.tilt-card.ph.has-border .ph-inner{
+    transform:rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);
+  }
+  .tilt-card:hover .ph,.tilt-card.ph.has-border:hover .ph-inner{
+    transition:transform .14s ease-out,box-shadow .6s var(--ease);
+  }
+  .tilt-glare{
+    position:absolute;
+    inset:0;
+    z-index:3;
+    pointer-events:none;
+    background:radial-gradient(circle 280px at var(--gx) var(--gy),rgba(248,236,208,.22),transparent 72%);
+    opacity:var(--g-op);
+    transition:opacity .45s var(--ease);
+    mix-blend-mode:soft-light;
+  }
+  .cat:hover .ph{box-shadow:0 28px 54px -28px rgba(66,28,43,.34),inset 0 0 0 1px rgba(184,154,98,.35)}
+  .cat-meta,.prod-meta{
+    transition:transform .45s var(--ease-soft);
+  }
+  .cat:hover .cat-meta,.prod:hover .prod-meta{
+    transform:translate3d(0,-2px,10px);
+  }
+}
 
 /* collections */
 .coll{
@@ -796,6 +908,8 @@ nav.sm .menu span,nav.menu-open .menu span{background:var(--burg)}
 
 /* craftsmanship */
 .craft{
+  position:relative;
+  overflow:hidden;
   background:
     radial-gradient(ellipse 65% 60% at 15% 20%, rgba(184,154,98,.08), transparent 65%),
     linear-gradient(160deg,var(--burg) 0%,var(--burg-deep) 100%);
@@ -1100,8 +1214,9 @@ footer li a:hover,footer li button:hover{color:var(--gold-soft);transform:transl
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
-  .rv,.rv-img,.hero .a,.hero-visual,.hero-frame-mark,.hero-img img{opacity:1!important;transform:none!important;clip-path:none!important}
+  .rv,.rv-img,.hero .a,.hero-visual,.hero-frame-mark,.hero-img img,.hero-float{opacity:1!important;transform:none!important;clip-path:none!important}
   .hero::after{transform:scaleY(1)!important}
+  .gold-motes,.hero-light,.tilt-glare{display:none!important}
 }
 </style>
 </head>
@@ -1137,12 +1252,23 @@ footer li a:hover,footer li button:hover{color:var(--gold-soft);transform:transl
   <div class="hero-band">
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="hero-visual">
-        <div class="hero-img">
+        <div class="hero-img" id="heroImg3d">
           <div class="ph">
             <div class="ph-pan" data-par="0.06">
-              <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1800&q=90" alt="Brilliant-cut diamond halo ring in 18K rose and white gold illuminated in dramatic studio light">
+              <div class="hero-float">
+                <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1800&q=90" alt="Brilliant-cut diamond halo ring in 18K rose and white gold illuminated in dramatic studio light">
+              </div>
             </div>
           </div>
+        </div>
+        <div class="hero-light" aria-hidden="true"></div>
+        <div class="gold-motes" aria-hidden="true">
+          <span style="--x:18%;--s:2.5px;--d:20s;--dl:-3s;--dx:18px;--o:.28"></span>
+          <span style="--x:36%;--s:3px;--d:24s;--dl:-11s;--dx:-14px;--o:.24"></span>
+          <span style="--x:54%;--s:2px;--d:17s;--dl:-6s;--dx:22px;--o:.32"></span>
+          <span style="--x:68%;--s:3.5px;--d:22s;--dl:-14s;--dx:-18px;--o:.36"></span>
+          <span style="--x:79%;--s:2.5px;--d:19s;--dl:-8s;--dx:12px;--o:.3"></span>
+          <span style="--x:89%;--s:2px;--d:23s;--dl:-16s;--dx:-16px;--o:.25"></span>
         </div>
         <div class="hero-frame-mark" aria-hidden="true"></div>
       </div>
@@ -1327,6 +1453,11 @@ footer li a:hover,footer li button:hover{color:var(--gold-soft);transform:transl
   </section>
 
   <section class="sec craft" id="craft" aria-labelledby="craft-title">
+    <div class="gold-motes" aria-hidden="true">
+      <span style="--x:14%;--s:2.5px;--d:22s;--dl:-5s;--dx:14px;--o:.22"></span>
+      <span style="--x:48%;--s:3px;--d:25s;--dl:-12s;--dx:-16px;--o:.2"></span>
+      <span style="--x:82%;--s:2px;--d:19s;--dl:-8s;--dx:18px;--o:.24"></span>
+    </div>
     <div class="wrap split rev">
       <div class="split-text rv">
         <span class="eyebrow light">Craftsmanship</span>
@@ -1491,6 +1622,75 @@ footer li a:hover,footer li button:hover{color:var(--gold-soft);transform:transl
   document.addEventListener('click', function(e){
     if(links.classList.contains('open') && !nav.contains(e.target)) setMenu(false);
   });
+
+  // Smooth 3D tilt, hero depth & specular glare (fine-pointer desktop only, disabled on touch & reduced-motion)
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if(finePointer && !reduce){
+    var tiltTargets = document.querySelectorAll('.cat, .prod, .ph.has-border, .trio-item');
+    tiltTargets.forEach(function(card){
+      card.classList.add('tilt-card');
+      var frame = card.classList.contains('has-border') ? card.querySelector('.ph-inner') : card.querySelector('.ph');
+      if(frame && !frame.querySelector('.tilt-glare')){
+        var glare = document.createElement('span');
+        glare.className = 'tilt-glare';
+        glare.setAttribute('aria-hidden', 'true');
+        frame.appendChild(glare);
+      }
+      var maxTilt = card.classList.contains('has-border') ? 2.6 : 4.2;
+      var rafId = 0, nextRx = 0, nextRy = 0, nextGx = 50, nextGy = 50;
+      card.addEventListener('pointermove', function(e){
+        var r = card.getBoundingClientRect();
+        if(!r.width || !r.height) return;
+        var px = (e.clientX - r.left) / r.width;
+        var py = (e.clientY - r.top) / r.height;
+        nextRy = ((px - 0.5) * 2 * maxTilt);
+        nextRx = ((0.5 - py) * 2 * maxTilt);
+        nextGx = px * 100;
+        nextGy = py * 100;
+        if(!rafId){
+          rafId = requestAnimationFrame(function(){
+            card.style.setProperty('--rx', nextRx.toFixed(2) + 'deg');
+            card.style.setProperty('--ry', nextRy.toFixed(2) + 'deg');
+            card.style.setProperty('--gx', nextGx.toFixed(1) + '%');
+            card.style.setProperty('--gy', nextGy.toFixed(1) + '%');
+            card.style.setProperty('--g-op', '1');
+            rafId = 0;
+          });
+        }
+      });
+      card.addEventListener('pointerleave', function(){
+        if(rafId){ cancelAnimationFrame(rafId); rafId = 0; }
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+        card.style.setProperty('--g-op', '0');
+      });
+    });
+
+    // Subtle mouse-driven 3D depth on the Hero jewel & architectural frame
+    var heroEl = document.getElementById('home');
+    var heroImg3d = document.getElementById('heroImg3d');
+    var heroFrame = heroEl ? heroEl.querySelector('.hero-frame-mark') : null;
+    if(heroEl && heroImg3d){
+      var hRaf = 0, hx = 0, hy = 0;
+      heroEl.addEventListener('pointermove', function(e){
+        var r = heroEl.getBoundingClientRect();
+        hx = (e.clientX - r.left) / r.width - 0.5;
+        hy = (e.clientY - r.top) / r.height - 0.5;
+        if(!hRaf){
+          hRaf = requestAnimationFrame(function(){
+            heroImg3d.style.transform = 'translate3d(' + (-hx * 14).toFixed(1) + 'px,' + (-hy * 10).toFixed(1) + 'px,0) rotateY(' + (hx * 2.2).toFixed(2) + 'deg) rotateX(' + (-hy * 1.6).toFixed(2) + 'deg)';
+            if(heroFrame) heroFrame.style.transform = 'translate3d(' + (hx * 8).toFixed(1) + 'px,' + (hy * 6).toFixed(1) + 'px,0)';
+            hRaf = 0;
+          });
+        }
+      });
+      heroEl.addEventListener('pointerleave', function(){
+        if(hRaf){ cancelAnimationFrame(hRaf); hRaf = 0; }
+        heroImg3d.style.transform = '';
+        if(heroFrame) heroFrame.style.transform = '';
+      });
+    }
+  }
 
   // Scroll state: shrink nav, progress hairline, parallax, active section
   var sections = ['home','collections','story','signature','contact']
