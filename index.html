@@ -1316,7 +1316,38 @@ html[data-theme="light"] .film-btn:hover{
   transition:transform .6s var(--ease);
 }
 .prod:hover{transform:translateY(-6px)}
-.prod-frame{position:relative}
+.prod-frame{position:relative;transform-style:preserve-3d}
+.prod-frame .sparkle-star{
+  position:absolute;
+  top:24%;right:22%;
+  width:18px;height:18px;
+  pointer-events:none;
+  z-index:4;
+  opacity:0;
+  transform:scale(.4) rotate(0deg);
+  transition:opacity .45s var(--ease),transform .7s var(--ease);
+}
+.prod-frame .sparkle-star::before,
+.prod-frame .sparkle-star::after{
+  content:"";
+  position:absolute;
+  left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle,#fff 0%,rgba(248,236,208,.9) 45%,transparent 75%);
+  border-radius:999px;
+}
+.prod-frame .sparkle-star::before{width:100%;height:1.5px}
+.prod-frame .sparkle-star::after{width:1.5px;height:100%}
+.prod:hover .prod-frame .sparkle-star,
+.prod:active .prod-frame .sparkle-star{
+  opacity:.92;
+  transform:scale(1) rotate(45deg);
+}
+.prod:hover .prod-badge,
+.prod:hover .wish-btn{
+  transform:translate3d(0,0,14px);
+}
+.prod-badge,.wish-btn{transition:transform .45s var(--ease),background .3s var(--ease),border-color .3s var(--ease),color .3s var(--ease)}
 .prod .ph{
   aspect-ratio:1/1.12;
   background:var(--champ);
@@ -1412,7 +1443,7 @@ html[data-theme="light"] .film-btn:hover{
 .pxwrap .ph::after{color:rgba(232,221,200,.2)}
 .pxwrap img{object-position:center 58%}
 
-/* craftsmanship */
+/* craftsmanship — cinematic pinned storytelling */
 .craft{
   position:relative;
   overflow:hidden;
@@ -1421,12 +1452,179 @@ html[data-theme="light"] .film-btn:hover{
     linear-gradient(160deg,var(--burg) 0%,var(--burg-deep) 100%);
   color:var(--ivory);
 }
+@media(min-width:921px){
+  .craft{
+    padding:0;
+    min-height:175vh;
+    overflow:visible;
+  }
+  .craft-sticky{
+    position:sticky;
+    top:var(--nav-h);
+    min-height:calc(100vh - var(--nav-h));
+    display:flex;
+    align-items:center;
+    padding:clamp(4rem,7vw,6.5rem) 0;
+    overflow:hidden;
+  }
+}
+@media(max-width:920px){
+  .craft-sticky{position:relative}
+}
+.craft-gobo{
+  position:absolute;
+  inset:-15% -10%;
+  pointer-events:none;
+  background:radial-gradient(ellipse 42% 48% at 68% 45%,rgba(232,208,158,.14),transparent 68%);
+  mix-blend-mode:screen;
+  transition:transform .25s linear,opacity .4s var(--ease);
+}
 .craft h2{color:var(--ivory)}
 .craft p{color:rgba(248,245,239,.84)}
 .craft .ph.has-border::before{border-color:rgba(201,177,130,.48)}
-.craft .ph.has-border .ph-inner{background:#341723}
-.craft .cta-wrap{margin-top:2.3rem}
+.craft .ph.has-border .ph-inner{background:#341723;perspective:1100px}
+.craft-cam{
+  width:100%;height:100%;
+  transform-style:preserve-3d;
+  will-change:transform;
+  transition:transform .12s linear;
+}
+.craft .cta-wrap{margin-top:1.9rem}
 .craft img{object-position:center 22%}
+.craft-chapters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:1.1rem;
+  margin:1.5rem 0 1.25rem;
+  padding-bottom:.9rem;
+  border-bottom:1px solid rgba(201,177,130,.22);
+}
+.craft-chap{
+  background:none;
+  border:0;
+  padding:.25rem 0;
+  font-size:.66rem;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:rgba(248,245,239,.5);
+  cursor:pointer;
+  position:relative;
+  transition:color .35s var(--ease);
+}
+.craft-chap::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:-1px;
+  height:1px;
+  background:var(--gold-soft);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .45s var(--ease);
+}
+.craft-chap.is-on{color:var(--gold-soft)}
+.craft-chap.is-on::after{transform:scaleX(1)}
+.craft-chap:hover{color:var(--ivory)}
+.craft-note{
+  min-height:4.2rem;
+  font-size:.94rem;
+  color:rgba(248,245,239,.88);
+  transition:opacity .45s var(--ease),transform .45s var(--ease);
+}
+.craft-metrics{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:1rem;
+  margin-top:1.65rem;
+  padding-top:1.35rem;
+  border-top:1px solid rgba(201,177,130,.2);
+}
+.craft-metric strong{
+  display:block;
+  font-family:var(--serif);
+  font-size:1.55rem;
+  font-weight:400;
+  color:var(--gold-soft);
+  line-height:1.1;
+}
+.craft-metric span{
+  font-size:.62rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:rgba(248,245,239,.65);
+}
+html[data-theme="light"] .craft-chapters{border-bottom-color:rgba(127,99,50,.22)}
+html[data-theme="light"] .craft-chap{color:rgba(75,68,64,.55)}
+html[data-theme="light"] .craft-chap.is-on{color:var(--burg)}
+html[data-theme="light"] .craft-chap::after{background:var(--burg)}
+html[data-theme="light"] .craft-chap:hover{color:var(--burg)}
+html[data-theme="light"] .craft-note{color:var(--char-soft)}
+html[data-theme="light"] .craft-metrics{border-top-color:rgba(127,99,50,.2)}
+html[data-theme="light"] .craft-metric strong{color:var(--burg)}
+html[data-theme="light"] .craft-metric span{color:var(--gold-ink)}
+html[data-theme="light"] .craft-gobo{mix-blend-mode:normal;opacity:.45}
+
+/* Hero chromatic diamond sparkle & interactive Quick View 3D stage */
+.hero-sparkle{
+  position:absolute;
+  width:22px;height:22px;
+  pointer-events:none;
+  z-index:4;
+  opacity:.75;
+  animation:sparklePulse 4.6s ease-in-out infinite;
+}
+.hero-sparkle::before,.hero-sparkle::after{
+  content:"";
+  position:absolute;
+  left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle,#fff 0%,rgba(248,236,208,.85) 42%,transparent 74%);
+}
+.hero-sparkle::before{width:100%;height:1.5px}
+.hero-sparkle::after{width:1.5px;height:100%}
+.hero-sparkle.s2{width:15px;height:15px;animation-delay:-2.1s}
+@keyframes sparklePulse{
+  0%,100%{opacity:.22;transform:scale(.65) rotate(0deg)}
+  50%{opacity:.95;transform:scale(1.15) rotate(45deg)}
+}
+.modal-img{
+  position:relative;
+  perspective:1100px;
+  overflow:hidden;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.modal-img img{
+  transition:transform .28s ease-out,filter .35s var(--ease);
+  will-change:transform;
+}
+.modal-img.is-flaring img{filter:brightness(1.09) contrast(1.06)}
+.modal-glare{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:2;
+  background:radial-gradient(circle 260px at var(--mgx,50%) var(--mgy,50%),rgba(255,248,228,.28),transparent 72%);
+  opacity:var(--mg-op,0);
+  transition:opacity .35s var(--ease);
+  mix-blend-mode:soft-light;
+}
+.modal-inspect-cue{
+  position:absolute;
+  left:1rem;bottom:1rem;
+  z-index:3;
+  padding:.32rem .68rem;
+  font-size:.58rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--ivory);
+  background:rgba(28,11,18,.68);
+  border:1px solid rgba(201,177,130,.35);
+  backdrop-filter:blur(6px);
+  pointer-events:none;
+}
+@media(hover:none),(pointer:coarse){
+  .gold-motes span:nth-child(n+4){display:none}
+}
 
 /* final */
 .final{
@@ -1794,7 +1992,9 @@ html[data-theme="light"] .back-top:hover{
   .hero-act[data-act="1"]{opacity:1!important;transform:none!important;pointer-events:auto!important}
   .rv,.rv-fade,.rv-img,.rv-img img,.word-reveal .word-span,.hero .a,.hero-visual,.hero-frame-mark,.hero-img img,.hero-float,.hero-scroll-cam{opacity:1!important;transform:none!important;clip-path:none!important}
   .hero::after{transform:scaleY(1)!important}
-  .gold-motes,.hero-light,.tilt-glare{display:none!important}
+  .gold-motes,.hero-light,.tilt-glare,.hero-sparkle,.sparkle-star,.craft-gobo,.modal-glare{display:none!important}
+  .craft{min-height:auto!important;padding:clamp(4.5rem,9vw,8.5rem) 0!important}
+  .craft-sticky{position:relative!important;min-height:auto!important;padding:0!important}
   .film-video{display:none!important}
   .film-fallback{opacity:1!important}
   .film-controls{display:none!important}
@@ -1961,7 +2161,9 @@ html[data-theme="light"] .modal{box-shadow:0 34px 80px -28px rgba(66,28,43,.28)}
   .hero-act[data-act="1"]{opacity:1!important;transform:none!important;pointer-events:auto!important}
   .rv,.rv-fade,.rv-img,.rv-img img,.word-reveal .word-span,.hero .a,.hero-visual,.hero-frame-mark,.hero-img img,.hero-float,.hero-scroll-cam{opacity:1!important;transform:none!important;clip-path:none!important}
   .hero::after{transform:scaleY(1)!important}
-  .gold-motes,.hero-light,.tilt-glare{display:none!important}
+  .gold-motes,.hero-light,.tilt-glare,.hero-sparkle,.sparkle-star,.craft-gobo,.modal-glare{display:none!important}
+  .craft{min-height:auto!important;padding:clamp(4.5rem,9vw,8.5rem) 0!important}
+  .craft-sticky{position:relative!important;min-height:auto!important;padding:0!important}
   .film-video{display:none!important}
   .film-fallback{opacity:1!important}
   .film-controls{display:none!important}
@@ -2021,6 +2223,8 @@ html[data-theme="light"] .modal{box-shadow:0 34px 80px -28px rgba(66,28,43,.28)}
           </div>
         </div>
         <div class="hero-light" id="heroLight" aria-hidden="true"></div>
+        <span class="hero-sparkle" style="top:38%;right:28%" aria-hidden="true"></span>
+        <span class="hero-sparkle s2" style="top:54%;right:38%" aria-hidden="true"></span>
         <div class="gold-motes" aria-hidden="true">
           <span style="--x:18%;--s:2.5px;--d:20s;--dl:-3s;--dx:18px;--o:.28"></span>
           <span style="--x:36%;--s:3px;--d:24s;--dl:-11s;--dx:-14px;--o:.24"></span>
@@ -2408,25 +2612,39 @@ html[data-theme="light"] .modal{box-shadow:0 34px 80px -28px rgba(66,28,43,.28)}
   </section>
 
   <section class="sec craft" id="craft" aria-labelledby="craft-title">
-    <div class="gold-motes" aria-hidden="true">
-      <span style="--x:14%;--s:2.5px;--d:22s;--dl:-5s;--dx:14px;--o:.22"></span>
-      <span style="--x:48%;--s:3px;--d:25s;--dl:-12s;--dx:-16px;--o:.2"></span>
-      <span style="--x:82%;--s:2px;--d:19s;--dl:-8s;--dx:18px;--o:.24"></span>
-    </div>
-    <div class="wrap split rev">
-      <div class="split-text rv">
-        <span class="eyebrow light">Craftsmanship</span>
-        <h2 id="craft-title">Where Artistry Meets Eternity.</h2>
-        <p>Each piece begins as a sketch and is finished by hand. Our artisans set every stone under magnification, polish every surface by eye and inspect every clasp, until the piece is exactly right.</p>
-        <p>Ethically sourced gold and gemstones, fine tolerances and years of training sit behind every AURELLE design.</p>
-        <div class="cta-wrap">
-          <button type="button" class="link" data-open-viewing>Visit the Atelier</button>
-        </div>
+    <div class="craft-sticky">
+      <div class="craft-gobo" id="craftGobo" aria-hidden="true"></div>
+      <div class="gold-motes" aria-hidden="true">
+        <span style="--x:14%;--s:2.5px;--d:22s;--dl:-5s;--dx:14px;--o:.22"></span>
+        <span style="--x:48%;--s:3px;--d:25s;--dl:-12s;--dx:-16px;--o:.2"></span>
+        <span style="--x:82%;--s:2px;--d:19s;--dl:-8s;--dx:18px;--o:.24"></span>
       </div>
-      <div class="ph has-border">
-        <div class="ph-inner rv-img d1">
-          <div class="ph-pan" data-par="0.05">
-            <img src="https://images.unsplash.com/photo-1772442125267-7640b4b5f2fe?auto=format&fit=crop&w=1200&q=85" alt="Artisan jeweller finishing a fine ring by hand at a sunlit wooden workbench" loading="lazy">
+      <div class="wrap split rev">
+        <div class="split-text rv">
+          <span class="eyebrow light">Craftsmanship</span>
+          <h2 id="craft-title">Where Artistry Meets Eternity.</h2>
+          <div class="craft-chapters" role="group" aria-label="Atelier chapters">
+            <button type="button" class="craft-chap is-on" data-cchap="0">01 · Selection</button>
+            <button type="button" class="craft-chap" data-cchap="1">02 · Setting</button>
+            <button type="button" class="craft-chap" data-cchap="2">03 · Brilliance</button>
+          </div>
+          <p class="craft-note" id="craftNote">Each piece begins as a sketch and is finished by hand—selecting ethically sourced 18K gold and GIA-graded stones for enduring purity.</p>
+          <div class="craft-metrics" id="craftMetrics">
+            <div class="craft-metric"><strong data-count="120" data-suffix="+">120+</strong><span>Atelier Hours</span></div>
+            <div class="craft-metric"><strong data-count="57" data-suffix="">57</strong><span>Brilliant Facets</span></div>
+            <div class="craft-metric"><strong data-count="18" data-suffix="K">18K</strong><span>Solid Gold</span></div>
+          </div>
+          <div class="cta-wrap">
+            <button type="button" class="link" data-open-viewing>Visit the Atelier</button>
+          </div>
+        </div>
+        <div class="ph has-border">
+          <div class="ph-inner rv-img d1">
+            <div class="craft-cam" id="craftCam">
+              <div class="ph-pan" data-par="0.05">
+                <img src="https://images.unsplash.com/photo-1772442125267-7640b4b5f2fe?auto=format&fit=crop&w=1200&q=85" alt="Artisan jeweller finishing a fine ring by hand at a sunlit wooden workbench" loading="lazy">
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -2508,7 +2726,7 @@ html[data-theme="light"] .modal{box-shadow:0 34px 80px -28px rgba(66,28,43,.28)}
 <div class="backdrop" id="pieceBackdrop" role="dialog" aria-modal="true" aria-labelledby="pieceTitle" aria-hidden="true">
   <div class="modal">
     <button type="button" class="modal-close" data-close="pieceBackdrop" aria-label="Close piece details">×</button>
-    <div class="ph modal-img"><img id="pieceImg" alt=""></div>
+    <div class="ph modal-img" id="modalStage"><img id="pieceImg" alt=""><span class="modal-glare" aria-hidden="true"></span><span class="modal-inspect-cue">Move or hold to inspect light</span></div>
     <div class="modal-body">
       <span class="eyebrow" id="pieceCat">Signature</span>
       <h3 id="pieceTitle">Piece Title</h3>
@@ -2641,6 +2859,15 @@ html[data-theme="light"] .modal{box-shadow:0 34px 80px -28px rgba(66,28,43,.28)}
         glare.setAttribute('aria-hidden', 'true');
         frame.appendChild(glare);
       }
+      if(card.classList.contains('prod')){
+        var pFrame = card.querySelector('.prod-frame');
+        if(pFrame && !pFrame.querySelector('.sparkle-star')){
+          var star = document.createElement('span');
+          star.className = 'sparkle-star';
+          star.setAttribute('aria-hidden', 'true');
+          pFrame.appendChild(star);
+        }
+      }
       var maxTilt = card.classList.contains('has-border') ? 2.6 : 4.2;
       var rafId = 0, nextRx = 0, nextRy = 0, nextGx = 50, nextGy = 50;
       card.addEventListener('pointermove', function(e){
@@ -2695,6 +2922,104 @@ html[data-theme="light"] .modal{box-shadow:0 34px 80px -28px rgba(66,28,43,.28)}
         if(heroFrame) heroFrame.style.transform = '';
       });
     }
+  }
+
+  var craftSec = document.getElementById('craft');
+  var craftCam = document.getElementById('craftCam');
+  var craftGobo = document.getElementById('craftGobo');
+  var craftNote = document.getElementById('craftNote');
+  var craftChaps = Array.prototype.slice.call(document.querySelectorAll('.craft-chap'));
+  var craftNotes = [
+    'Each piece begins as a sketch and is finished by hand—selecting ethically sourced 18K gold and GIA-graded stones for enduring purity.',
+    'Master setters sculpt each prong under 40× magnification, seating diamonds with micro-millimetre precision for effortless security.',
+    'Every curve is hand-burnished and mirror-finished until the metal and facets scatter warm champagne light from every angle.'
+  ];
+  var activeCraftChap = 0;
+  function setCraftChapter(idx){
+    if(idx === activeCraftChap && craftChaps[idx] && craftChaps[idx].classList.contains('is-on')) return;
+    activeCraftChap = idx;
+    craftChaps.forEach(function(btn, i){ btn.classList.toggle('is-on', i === idx); });
+    if(craftNote && craftNotes[idx]){
+      craftNote.style.opacity = '0';
+      setTimeout(function(){
+        craftNote.textContent = craftNotes[idx];
+        craftNote.style.opacity = '1';
+      }, 150);
+    }
+  }
+  craftChaps.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var idx = parseInt(btn.dataset.cchap || '0', 10);
+      setCraftChapter(idx);
+      if(craftSec && window.innerWidth > 920 && !reduce){
+        var span = Math.max(1, craftSec.offsetHeight - window.innerHeight);
+        var frac = idx === 0 ? 0.05 : (idx === 1 ? 0.5 : 0.92);
+        window.scrollTo({ top: craftSec.offsetTop + span * frac, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Count-up atelier metrics once when Craftsmanship enters view
+  var craftMetrics = document.getElementById('craftMetrics');
+  if(craftMetrics && 'IntersectionObserver' in window && !reduce){
+    var metricIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(!entry.isIntersecting) return;
+        metricIo.unobserve(entry.target);
+        craftMetrics.querySelectorAll('strong[data-count]').forEach(function(el){
+          var target = parseInt(el.dataset.count || '0', 10);
+          var suffix = el.dataset.suffix || '';
+          var start = performance.now();
+          var dur = 950;
+          function step(now){
+            var t = Math.min(1, (now - start) / dur);
+            var eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = Math.round(target * eased) + suffix;
+            if(t < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+      });
+    }, {threshold:0.3});
+    metricIo.observe(craftMetrics);
+  }
+
+  // Interactive 3D inspection & press-to-flare in Quick View modal
+  var modalStage = document.getElementById('modalStage');
+  var pieceImgEl = document.getElementById('pieceImg');
+  if(modalStage && pieceImgEl){
+    if(finePointer && !reduce){
+      var mRaf = 0, mx = 0.5, my = 0.5;
+      modalStage.addEventListener('pointermove', function(e){
+        var r = modalStage.getBoundingClientRect();
+        if(!r.width || !r.height) return;
+        mx = (e.clientX - r.left) / r.width;
+        my = (e.clientY - r.top) / r.height;
+        if(!mRaf){
+          mRaf = requestAnimationFrame(function(){
+            var rx = (0.5 - my) * 7;
+            var ry = (mx - 0.5) * 9;
+            pieceImgEl.style.transform = 'scale(1.04) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+            modalStage.style.setProperty('--mgx', (mx * 100).toFixed(1) + '%');
+            modalStage.style.setProperty('--mgy', (my * 100).toFixed(1) + '%');
+            modalStage.style.setProperty('--mg-op', '1');
+            mRaf = 0;
+          });
+        }
+      });
+      modalStage.addEventListener('pointerleave', function(){
+        if(mRaf){ cancelAnimationFrame(mRaf); mRaf = 0; }
+        pieceImgEl.style.transform = '';
+        modalStage.style.setProperty('--mg-op', '0');
+        modalStage.classList.remove('is-flaring');
+      });
+    }
+    modalStage.addEventListener('pointerdown', function(){
+      modalStage.classList.add('is-flaring');
+    });
+    window.addEventListener('pointerup', function(){
+      modalStage.classList.remove('is-flaring');
+    });
   }
 
   // Scroll-driven 3D storytelling controller + parallax + active nav
@@ -2788,6 +3113,21 @@ html[data-theme="light"] .modal{box-shadow:0 34px 80px -28px rgba(66,28,43,.28)}
       heroBeats.forEach(function(b, idx){
         b.classList.toggle('is-on', idx === actIdx);
       });
+    }
+
+    // Scroll-driven 3D camera, gobo light & chapters inside Craftsmanship pinned stage
+    if(!reduce && craftSec && craftCam && window.innerWidth > 920){
+      var cSpan = Math.max(1, craftSec.offsetHeight - window.innerHeight);
+      var cp = Math.min(1, Math.max(0, (y - craftSec.offsetTop) / cSpan));
+      var cZoom = 1 + cp * 0.09;
+      var cRy = -2.2 + cp * 4.4;
+      var cRx = 1.2 - cp * 2.4;
+      craftCam.style.transform = 'scale(' + cZoom.toFixed(3) + ') rotateY(' + cRy.toFixed(2) + 'deg) rotateX(' + cRx.toFixed(2) + 'deg)';
+      if(craftGobo){
+        craftGobo.style.transform = 'translate3d(' + (-cp * 24).toFixed(1) + 'px,' + (-cp * 14).toFixed(1) + 'px,0)';
+      }
+      var cIdx = cp < 0.34 ? 0 : (cp < 0.68 ? 1 : 2);
+      setCraftChapter(cIdx);
     }
 
     // Active nav indicator (monotonic forward progression)
