@@ -2635,6 +2635,18 @@ html.has-intro body{overflow:hidden}
   background:var(--gold-soft);
   border-color:var(--gold-soft);
 }
+@media(max-width:768px){
+  .brand-intro{
+    background:radial-gradient(ellipse 90% 55% at 50% 50%,#240B15 0%,#090306 68%,#040102 100%);
+  }
+  .intro-video{
+    object-fit:contain;
+    object-position:center center;
+    max-width:100%;
+    max-height:100%;
+  }
+  .brand-intro.is-leaving .intro-video{transform:scale(1.02)}
+}
 </style>
 </head>
 <body>
