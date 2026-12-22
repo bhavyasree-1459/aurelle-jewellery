@@ -4134,8 +4134,14 @@ html.has-intro body{overflow:hidden}
     wishlist = JSON.parse(localStorage.getItem('aurelle_wish') || '[]');
     if(!Array.isArray(wishlist)) wishlist = [];
   }catch(e){ wishlist = []; }
+  var catalogueMap = {};
+  prodCards.forEach(function(card){
+    var p = cardToPiece(card);
+    if(p && p.id) catalogueMap[p.id] = p;
+  });
+
   function isValidProductId(id){
-    return typeof id === 'string' && /^[a-z0-9_-]{1,40}$/i.test(id);
+    return typeof id === 'string' && /^[a-z0-9_-]{1,40}$/i.test(id) && Object.prototype.hasOwnProperty.call(catalogueMap, id);
   }
   function isValidImageUrl(url){
     if(typeof url !== 'string') return '';
@@ -4146,16 +4152,17 @@ html.has-intro body{overflow:hidden}
   }
   function sanitizeBagItem(raw){
     if(!raw || typeof raw !== 'object' || !isValidProductId(raw.id)) return null;
+    var trusted = catalogueMap[raw.id];
     var qtyNum = Math.floor(Number(raw.qty));
-    var priceNum = Number(raw.price);
-    if(!isFinite(qtyNum) || qtyNum < 1) return null;
+    var priceNum = Number(trusted && trusted.price);
+    if(!trusted || !isFinite(qtyNum) || qtyNum < 1) return null;
     if(!isFinite(priceNum) || priceNum < 0) return null;
     return {
-      id: raw.id,
-      title: String(raw.title || '').slice(0, 120),
-      cat: String(raw.cat || '').slice(0, 80),
+      id: trusted.id,
+      title: String(trusted.title || '').slice(0, 120),
+      cat: String(trusted.cat || '').slice(0, 80),
       price: priceNum,
-      img: isValidImageUrl(raw.img),
+      img: isValidImageUrl(trusted.img),
       qty: Math.min(99, qtyNum)
     };
   }
@@ -4219,7 +4226,10 @@ html.has-intro body{overflow:hidden}
     try{ localStorage.setItem('aurelle_wish', JSON.stringify(wishlist)); }catch(e){}
   }
   function saveBag(){
-    try{ localStorage.setItem('aurelle_bag', JSON.stringify(bag)); }catch(e){}
+    try{
+      var minimal = bag.map(function(item){ return { id: item.id, qty: item.qty }; });
+      localStorage.setItem('aurelle_bag', JSON.stringify(minimal));
+    }catch(e){}
   }
 
   function syncWishlistUI(){
@@ -4511,7 +4521,7 @@ html.has-intro body{overflow:hidden}
     var dec = e.target.getAttribute('data-bag-dec');
     var rm = e.target.getAttribute('data-bag-rm');
     if(inc){
-      for(var i = 0; i < bag.length; i++){ if(bag[i].id === inc){ bag[i].qty += 1; break; } }
+      for(var i = 0; i < bag.length; i++){ if(bag[i].id === inc){ bag[i].qty = Math.min(99, bag[i].qty + 1); break; } }
       saveBag(); updateBag();
     } else if(dec){
       for(var j = 0; j < bag.length; j++){
@@ -4765,16 +4775,26 @@ html.has-intro body{overflow:hidden}
     if(btn) btn.addEventListener('click', function(){ compareIds = []; saveCompare(); renderCompare(); });
   });
 
-  // 4. Customer Reviews & Ratings (Sample/Demo + localStorage persistence)
+  // 4. Customer Reviews & Ratings (Sample/Demo + validated localStorage persistence)
   var defaultReviews = [
     { name: 'Meera Kapoor', rating: 5, text: 'The diamond brilliance on the Celeste ring feels extraordinary in evening light—quiet, balanced and effortlessly refined.', badge: 'Sample Review · Demo' },
     { name: 'Kavya Nair', rating: 5, text: 'Aurelia’s delicate chain and pearl framing sit with remarkable grace. The champagne-gold finish looks timeless.', badge: 'Sample Review · Demo' },
     { name: 'Rohan Malhotra', rating: 5, text: 'The Atelier bracelet has an understated weight and clean clasp workmanship that pairs naturally with formal wear.', badge: 'Sample Review · Demo' }
   ];
+  function sanitizeReview(raw){
+    if(!raw || typeof raw !== 'object') return null;
+    var name = typeof raw.name === 'string' ? raw.name.trim().slice(0, 60) : '';
+    var text = typeof raw.text === 'string' ? raw.text.trim().slice(0, 400) : '';
+    var ratingNum = Math.floor(Number(raw.rating));
+    if(!name || text.length < 10 || !isFinite(ratingNum) || ratingNum < 1 || ratingNum > 5) return null;
+    return { name: name, rating: ratingNum, text: text, badge: 'Local Demo Review' };
+  }
   var userReviews = [];
   try{
-    userReviews = JSON.parse(localStorage.getItem('aurelle_reviews') || '[]');
-    if(!Array.isArray(userReviews)) userReviews = [];
+    var parsedReviews = JSON.parse(localStorage.getItem('aurelle_reviews') || '[]');
+    if(Array.isArray(parsedReviews)){
+      userReviews = parsedReviews.map(sanitizeReview).filter(Boolean).slice(0, 20);
+    }
   }catch(e){ userReviews = []; }
   var reviewsList = document.getElementById('reviewsList');
   var selectedStars = 5;
@@ -4783,19 +4803,45 @@ html.has-intro body{overflow:hidden}
     starBtns.forEach(function(b){ b.classList.toggle('is-on', Number(b.dataset.star) <= selectedStars); });
   }
   starBtns.forEach(function(b){
-    b.addEventListener('click', function(){ selectedStars = Number(b.dataset.star || 5); syncStars(); });
+    b.addEventListener('click', function(){ selectedStars = Math.max(1, Math.min(5, Math.floor(Number(b.dataset.star || 5)))); syncStars(); });
   });
   function renderReviews(){
     if(!reviewsList) return;
+    clearChildren(reviewsList);
+    var frag = document.createDocumentFragment();
     var all = userReviews.concat(defaultReviews);
-    reviewsList.innerHTML = all.map(function(r){
-      var stars = '★★★★★'.slice(0, r.rating) + '☆☆☆☆☆'.slice(0, 5 - r.rating);
-      return '<article class="review-card">' +
-        '<div class="review-top"><span class="review-stars" aria-label="' + r.rating + ' out of 5 stars">' + stars + '</span><span class="review-demo-tag">' + r.badge + '</span></div>' +
-        '<blockquote>“' + r.text + '”</blockquote>' +
-        '<div class="review-author">— ' + r.name + '</div>' +
-      '</article>';
-    }).join('');
+    all.forEach(function(r){
+      var ratingInt = Math.max(1, Math.min(5, Math.floor(Number(r.rating) || 5)));
+      var stars = '★★★★★'.slice(0, ratingInt) + '☆☆☆☆☆'.slice(0, 5 - ratingInt);
+
+      var article = document.createElement('article');
+      article.className = 'review-card';
+
+      var top = document.createElement('div');
+      top.className = 'review-top';
+      var starSpan = document.createElement('span');
+      starSpan.className = 'review-stars';
+      starSpan.setAttribute('aria-label', ratingInt + ' out of 5 stars');
+      starSpan.textContent = stars;
+      var badgeSpan = document.createElement('span');
+      badgeSpan.className = 'review-demo-tag';
+      badgeSpan.textContent = String(r.badge || 'Local Demo Review');
+      top.appendChild(starSpan);
+      top.appendChild(badgeSpan);
+
+      var quote = document.createElement('blockquote');
+      quote.textContent = '“' + String(r.text || '') + '”';
+
+      var author = document.createElement('div');
+      author.className = 'review-author';
+      author.textContent = '— ' + String(r.name || '');
+
+      article.appendChild(top);
+      article.appendChild(quote);
+      article.appendChild(author);
+      frag.appendChild(article);
+    });
+    reviewsList.appendChild(frag);
   }
   var reviewForm = document.getElementById('reviewForm');
   var revMsg = document.getElementById('revMsg');
@@ -4804,54 +4850,86 @@ html.has-intro body{overflow:hidden}
       e.preventDefault();
       var name = document.getElementById('revName').value.trim();
       var text = document.getElementById('revText').value.trim();
-      if(!name || text.length < 10){
-        if(revMsg){ revMsg.textContent = 'Please enter your name and at least 10 characters for your review.'; revMsg.classList.add('show'); }
+      if(!name || name.length > 60 || text.length < 10 || text.length > 400){
+        if(revMsg){ revMsg.textContent = 'Please enter a name (up to 60 characters) and a review between 10 and 400 characters.'; revMsg.classList.add('show'); }
         return;
       }
-      userReviews.unshift({ name: name, rating: selectedStars, text: text, badge: 'Local Demo Review' });
+      var cleanRev = sanitizeReview({ name: name, rating: selectedStars, text: text });
+      if(!cleanRev) return;
+      userReviews.unshift(cleanRev);
+      userReviews = userReviews.slice(0, 20);
       try{ localStorage.setItem('aurelle_reviews', JSON.stringify(userReviews)); }catch(err){}
       renderReviews();
-      if(revMsg){ revMsg.textContent = 'Thank you, ' + name + '. Your demo review has been saved locally in this browser.'; revMsg.classList.add('show'); }
+      if(revMsg){ revMsg.textContent = 'Thank you, ' + cleanRev.name + '. Your demo review has been saved locally in this browser.'; revMsg.classList.add('show'); }
       reviewForm.reset();
       selectedStars = 5;
       syncStars();
     });
   }
 
-  // 5. Book a Private Consultation (Online / In-Person, localStorage demo records)
+  // 5. Book a Private Consultation (Online / In-Person, validated localStorage demo records)
+  var cTypeEl = document.getElementById('cType');
+  var cTimeEl = document.getElementById('cTime');
+  var allowedConsultTypes = cTypeEl ? Array.prototype.map.call(cTypeEl.options, function(o){ return o.value; }).filter(Boolean) : [];
+  var allowedConsultTimes = cTimeEl ? Array.prototype.map.call(cTimeEl.options, function(o){ return o.value; }).filter(Boolean) : [];
+  function sanitizeConsultation(raw){
+    if(!raw || typeof raw !== 'object') return null;
+    var name = typeof raw.name === 'string' ? raw.name.trim().slice(0, 80) : '';
+    var email = typeof raw.email === 'string' ? raw.email.trim().slice(0, 120) : '';
+    var date = typeof raw.date === 'string' ? raw.date.trim() : '';
+    var time = typeof raw.time === 'string' ? raw.time.trim() : '';
+    var type = typeof raw.type === 'string' ? raw.type.trim() : '';
+    if(!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return null;
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(date) || isNaN(Date.parse(date))) return null;
+    if(allowedConsultTimes.indexOf(time) === -1 || allowedConsultTypes.indexOf(type) === -1) return null;
+    return { name: name, email: email, date: date, time: time, type: type };
+  }
   var consultRecords = [];
   try{
-    consultRecords = JSON.parse(localStorage.getItem('aurelle_consultations') || '[]');
-    if(!Array.isArray(consultRecords)) consultRecords = [];
+    var parsedConsults = JSON.parse(localStorage.getItem('aurelle_consultations') || '[]');
+    if(Array.isArray(parsedConsults)){
+      consultRecords = parsedConsults.map(sanitizeConsultation).filter(Boolean).slice(0, 10);
+    }
   }catch(e){ consultRecords = []; }
   var consultRecordsWrap = document.getElementById('consultRecords');
   var consultRecordsList = document.getElementById('consultRecordsList');
   function renderConsultations(){
     if(!consultRecordsWrap || !consultRecordsList) return;
     consultRecordsWrap.hidden = consultRecords.length === 0;
-    consultRecordsList.innerHTML = consultRecords.slice(0, 3).map(function(c){
-      return '<div class="consult-rec-item">' + c.type + ' · ' + c.date + ' at ' + c.time + ' (' + c.name + ' — Demo Record)</div>';
-    }).join('');
+    clearChildren(consultRecordsList);
+    if(!consultRecords.length) return;
+    var frag = document.createDocumentFragment();
+    consultRecords.slice(0, 3).forEach(function(c){
+      var div = document.createElement('div');
+      div.className = 'consult-rec-item';
+      div.textContent = c.type + ' · ' + c.date + ' at ' + c.time + ' (' + c.name + ' — Demo Record)';
+      frag.appendChild(div);
+    });
+    consultRecordsList.appendChild(frag);
   }
   var consultForm = document.getElementById('consultForm');
   var consultMsg = document.getElementById('consultMsg');
   if(consultForm){
     consultForm.addEventListener('submit', function(e){
       e.preventDefault();
-      var name = document.getElementById('cName').value.trim();
-      var email = document.getElementById('cEmail').value.trim();
-      var date = document.getElementById('cDate').value;
-      var time = document.getElementById('cTime').value;
-      var type = document.getElementById('cType').value;
-      if(!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !date || !time || !type){
+      var raw = {
+        name: document.getElementById('cName').value.trim(),
+        email: document.getElementById('cEmail').value.trim(),
+        date: document.getElementById('cDate').value,
+        time: document.getElementById('cTime').value,
+        type: document.getElementById('cType').value
+      };
+      var cleanConsult = sanitizeConsultation(raw);
+      if(!cleanConsult){
         if(consultMsg){ consultMsg.textContent = 'Please complete your name, a valid email address, date, time, and consultation type.'; consultMsg.classList.add('show'); }
         return;
       }
-      consultRecords.unshift({ name: name, email: email, date: date, time: time, type: type });
+      consultRecords.unshift(cleanConsult);
+      consultRecords = consultRecords.slice(0, 10);
       try{ localStorage.setItem('aurelle_consultations', JSON.stringify(consultRecords)); }catch(err){}
       renderConsultations();
       if(consultMsg){
-        consultMsg.textContent = 'Demo booking saved locally for ' + name + ' (' + type + ' on ' + date + ' at ' + time + '). Note: This is a local demo record and not a live store appointment.';
+        consultMsg.textContent = 'Demo booking saved locally for ' + cleanConsult.name + ' (' + cleanConsult.type + ' on ' + cleanConsult.date + ' at ' + cleanConsult.time + '). Note: This is a local demo record and not a live store appointment.';
         consultMsg.classList.add('show');
       }
       consultForm.reset();
